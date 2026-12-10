@@ -17,7 +17,7 @@ vector zer0     zero
 
 #--- Open an analyzer window showing key signals
 analyzer clk
-analyzer ina clr
-analyzer zer0
+analyzer ina clear
+analyzer zero
 analyzer acc
 analyzer max

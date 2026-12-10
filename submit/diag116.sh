@@ -1,8 +1,18 @@
 #!/bin/bash
 # diag116.sh: collect everything needed to debug irsim116 on a lab machine into ~/diag116.txt
-#   bash diag116.sh [folder with top.sim, tbtest.cmd, 1clk.cmd, mysetup.cmd]   (default ~/practice)
+#   bash diag116.sh [folder with top.sim, tbtest.cmd, 1clk.cmd, mysetup.cmd]
+# With no folder: uses the current folder if it has top.sim, else ~/practice, ~/Desktop/practice, else the newest
+# top.sim found under your home folder that has tbtest.cmd next to it.
 # Runs the test three ways in scratch copies (your folder is not changed). Each run is killed after 5 minutes.
-D=$(cd "${1:-$HOME/practice}" && pwd) || exit 1
+ok(){ [ -f "$1/top.sim" ] && [ -f "$1/tbtest.cmd" ]; }
+if [ -n "$1" ]; then D=$1
+elif ok .; then D=.
+elif ok "$HOME/practice"; then D=$HOME/practice
+elif ok "$HOME/Desktop/practice"; then D=$HOME/Desktop/practice
+else D=$(find "$HOME" -maxdepth 4 -name top.sim -not -path "*/diag116_runs/*" -printf '%T@ %h\n' 2>/dev/null | sort -rn | while read -r _ d; do ok "$d" && { echo "$d"; break; }; done)
+fi
+[ -n "$D" ] && ok "$D" || { echo "No folder with top.sim and tbtest.cmd found. Run: bash diag116.sh /path/to/folder"; exit 1; }
+D=$(cd "$D" && pwd); echo "Testing folder: $D"
 OUT=$HOME/diag116.txt
 W=$HOME/diag116_runs; rm -rf "$W"; mkdir -p "$W"
 exec > >(tee "$OUT") 2>&1

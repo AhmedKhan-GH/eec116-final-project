@@ -15,9 +15,10 @@ vector acc      acc7 acc6 acc5 acc4 acc3 acc2 acc1 acc0
 vector max      max7 max6 max5 max4 max3 max2 max1 max0
 vector zer0     zero
 
-#--- Open an analyzer window showing key signals
+#--- Open an analyzer window showing key signals (single wires only)
 analyzer clk
-analyzer ina clear
+analyzer in7 in6 in5 in4 in3 in2 in1 in0
+analyzer clear
 analyzer zero
-analyzer acc
-analyzer max
+analyzer acc7 acc6 acc5 acc4 acc3 acc2 acc1 acc0
+analyzer max7 max6 max5 max4 max3 max2 max1 max0

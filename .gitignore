@@ -7,3 +7,8 @@ submit/checkoff_runs/
 *.aux
 *.out
 *.toc
+*_gen.tcl
+submit/stage_v1/
+submit/stage_v2/
+submit/stage_v3/
+build/toptest/sweep*/

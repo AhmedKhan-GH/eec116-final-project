@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>130λ bit pitch: full adder and DFF plan</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background:#1f1f1f; color:#e8e8e8; margin:24px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:28px 0 6px; }
+  p  { margin:4px 0; color:#bbb; font-size:13px; max-width:900px; }
+  .wrap { display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start; }
+  svg text { font-family: inherit; }
+  .legend span { display:inline-block; margin-right:16px; font-size:12px; color:#ccc; }
+  .sw { display:inline-block; width:12px; height:12px; vertical-align:-2px; margin-right:5px; border:1px solid #888; }
+  table { border-collapse:collapse; font-size:12px; margin-top:6px; }
+  td, th { border:1px solid #444; padding:3px 8px; text-align:left; }
+  th { background:#2c2c2c; }
+</style>
+</head>
+<body>
+<h1>Bit pitch 130λ: full adder and DFF (plan)</h1>
+<p>Drawn to scale: 1λ = 2 px. Each row is one 93λ standard-cell row (GND rail at the bottom, Vdd at the top; stacked rows flip and share rails).
+Hatched = filler. Data flows top to bottom inside the 130λ bit column; the 8 bits repeat side by side.</p>
+<div class="legend">
+  <span><i class="sw" style="background:#3b6fb6"></i>inv / inv2</span>
+  <span><i class="sw" style="background:#b06a2c"></i>tg2</span>
+  <span><i class="sw" style="background:#3e8e5a"></i>nand2</span>
+  <span><i class="sw" style="background:repeating-linear-gradient(45deg,#555 0 3px,#2a2a2a 3px 6px)"></i>filler</span>
+  <span><i class="sw" style="background:#5a7dd6;border-color:#5a7dd6"></i>rail</span>
+</div>
+
+<div class="wrap">
+<div>
+<h2>Full adder (3 rows, from your stick diagram)</h2>
+<svg id="fa" width="520" height="660"></svg>
+</div>
+<div>
+<h2>Safest DFF (3 rows, re-cut from your 2 rows)</h2>
+<svg id="dff" width="520" height="660"></svg>
+</div>
+</div>
+
+<h2>How it tiles: 8 bits × 130λ = 1040λ</h2>
+<svg id="tile" width="1180" height="260"></svg>
+
+<h2>Row contents</h2>
+<table>
+<tr><th>Block</th><th>Row</th><th>Cells (left → right)</th><th>Used / 130λ</th></tr>
+<tr><td rowspan="3">Full adder</td><td>1</td><td>inv2 (A→A̅, B→B̅) | tg2 XOR1: S=A, D0=B, D1=B̅ → P</td><td>100</td></tr>
+<tr><td>2</td><td>inv2 (P→P̅, Cin→C̅in) | tg2 XOR2: S=P, D0=Cin, D1=C̅in → Sum</td><td>100</td></tr>
+<tr><td>3</td><td>nand2 (A·B)‾ | nand2 (P·Cin)‾ | nand2 → Cout</td><td>120</td></tr>
+<tr><td rowspan="3">DFF</td><td>1</td><td>inv2 clock buffers (CLK→Φ̅→Φ) | tg2 master: D0=D, D1=feedback → node</td><td>100</td></tr>
+<tr><td>2</td><td>inv2 master (forward → J1, feedback) | inv isolation (J1→J2) | tg2 slave: J2 / feedback</td><td>130</td></tr>
+<tr><td>3</td><td>inv2 slave (forward, feedback) | inv output → Q (Q̅ from slave node)</td><td>70</td></tr>
+</table>
+
+<script>
+const S = 2, PITCH = 130, ROWH = 93, X0 = 70;
+const COL = { inv:'#3b6fb6', tg2:'#b06a2c', nand2:'#3e8e5a' };
+const NS = 'http://www.w3.org/2000/svg';
+function el(svg, tag, a, txt){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); if(txt!==undefined) e.textContent=txt; svg.appendChild(e); return e; }
+function defs(svg){
+  const d=el(svg,'defs',{});
+  const p=document.createElementNS(NS,'pattern'); p.setAttribute('id',svg.id+'h'); p.setAttribute('width',6); p.setAttribute('height',6);
+  p.setAttribute('patternUnits','userSpaceOnUse'); p.setAttribute('patternTransform','rotate(45)');
+  p.innerHTML='<rect width="6" height="6" fill="#2a2a2a"/><rect width="3" height="6" fill="#555"/>'; d.appendChild(p);
+  const m=document.createElementNS(NS,'marker'); m.setAttribute('id',svg.id+'a'); m.setAttribute('markerWidth',8); m.setAttribute('markerHeight',8);
+  m.setAttribute('refX',4); m.setAttribute('refY',4); m.setAttribute('orient','auto');
+  m.innerHTML='<path d="M0,0 L8,4 L0,8 z" fill="#f2c14e"/>'; d.appendChild(m);
+}
+// rows: [{cells:[{t,w,name,sub}], label}], arrows:[{x,r0,r1,txt}] (x in lambda, rows index)
+function block(svgId, rows, arrows, title){
+  const svg=document.getElementById(svgId); defs(svg);
+  const top=30;
+  rows.forEach((row,i)=>{
+    const y=top+i*ROWH*S, x=X0;
+    el(svg,'rect',{x, y, width:PITCH*S, height:ROWH*S, fill:'#262626', stroke:'#666'});
+    el(svg,'rect',{x, y, width:PITCH*S, height:8*S, fill:'#5a7dd6', opacity:.85});
+    el(svg,'rect',{x, y:y+(ROWH-8)*S, width:PITCH*S, height:8*S, fill:'#5a7dd6', opacity:.85});
+    const flip = i%2===1;
+    el(svg,'text',{x:x+PITCH*S+6, y:y+6*S, fill:'#9fb4ef','font-size':11}, flip?'GND':'Vdd');
+    el(svg,'text',{x:x+PITCH*S+6, y:y+ROWH*S-2, fill:'#9fb4ef','font-size':11}, flip?'Vdd':'GND');
+    el(svg,'text',{x:8, y:y+ROWH*S/2+4, fill:'#ddd','font-size':13,'font-weight':600}, 'row '+(i+1));
+    let cx=0;
+    row.forEach(c=>{
+      el(svg,'rect',{x:x+cx*S+1, y:y+10*S, width:c.w*S-2, height:(ROWH-20)*S, fill:COL[c.t], stroke:'#ddd','stroke-width':.6, rx:2});
+      el(svg,'text',{x:x+(cx+c.w/2)*S, y:y+ROWH*S/2-6, fill:'#fff','font-size':12,'font-weight':700,'text-anchor':'middle'}, c.name);
+      (c.sub||'').split('|').forEach((s,k)=> el(svg,'text',{x:x+(cx+c.w/2)*S, y:y+ROWH*S/2+10+k*12, fill:'#f0f0f0','font-size':10,'text-anchor':'middle'}, s));
+      el(svg,'text',{x:x+(cx+c.w/2)*S, y:y+(ROWH-12)*S, fill:'#ddd','font-size':10,'text-anchor':'middle'}, c.w+'λ');
+      cx+=c.w;
+    });
+    if(cx<PITCH){
+      el(svg,'rect',{x:x+cx*S+1, y:y+10*S, width:(PITCH-cx)*S-2, height:(ROWH-20)*S, fill:`url(#${svgId}h)`, stroke:'#777','stroke-width':.6});
+      el(svg,'text',{x:x+(cx+(PITCH-cx)/2)*S, y:y+ROWH*S/2+4, fill:'#ccc','font-size':10,'text-anchor':'middle'}, (PITCH-cx)+'λ');
+    }
+  });
+  el(svg,'line',{x1:X0, y1:top+rows.length*ROWH*S+14, x2:X0+PITCH*S, y2:top+rows.length*ROWH*S+14, stroke:'#aaa'});
+  el(svg,'text',{x:X0+PITCH*S/2, y:top+rows.length*ROWH*S+30, fill:'#ccc','font-size':12,'text-anchor':'middle'}, '130λ bit pitch');
+  arrows.forEach(a=>{
+    const xa=X0+a.x*S, ya=top+a.r0*ROWH*S+(ROWH-11)*S, yb=top+a.r1*ROWH*S+11*S;
+    el(svg,'line',{x1:xa, y1:ya, x2:xa, y2:yb, stroke:'#f2c14e','stroke-width':2,'marker-end':`url(#${svgId}a)`});
+    el(svg,'text',{x:xa+5, y:(ya+yb)/2+4, fill:'#f2c14e','font-size':11,'font-weight':600}, a.txt);
+  });
+}
+block('fa', [
+  [{t:'inv',w:40,name:'inv2',sub:'A→A̅|B→B̅'},{t:'tg2',w:60,name:'tg2',sub:'XOR1|S=A|B / B̅ → P'}],
+  [{t:'inv',w:40,name:'inv2',sub:'P→P̅|Cin→C̅in'},{t:'tg2',w:60,name:'tg2',sub:'XOR2|S=P|Cin / C̅in|→ Sum'}],
+  [{t:'nand2',w:40,name:'nand2',sub:'(A·B)‾'},{t:'nand2',w:40,name:'nand2',sub:'(P·Cin)‾'},{t:'nand2',w:40,name:'nand2',sub:'→ Cout'}]
+], [{x:75,r0:0,r1:1,txt:'P'},{x:95,r0:0,r1:2,txt:'A,B'}]);
+// fix: draw A,B / P arrows sensibly
+block('dff', [
+  [{t:'inv',w:40,name:'inv2',sub:'clock buffers|CLK→Φ̅→Φ'},{t:'tg2',w:60,name:'tg2',sub:'master|D / feedback'}],
+  [{t:'inv',w:40,name:'inv2',sub:'master|fwd → J1|feedback'},{t:'inv',w:30,name:'inv',sub:'isolation|J1→J2'},{t:'tg2',w:60,name:'tg2',sub:'slave|J2 / feedback'}],
+  [{t:'inv',w:40,name:'inv2',sub:'slave|fwd, feedback'},{t:'inv',w:30,name:'inv',sub:'output|→ Q'}]
+], [{x:70,r0:0,r1:1,txt:'node'},{x:100,r0:1,r1:2,txt:'node'}]);
+
+// tiling view
+(function(){
+  const svg=document.getElementById('tile'), s=1.05, h=36, top=20;
+  const blocks=[['DFF',3,'#6d5aa8'],['Full adder',3,'#4c8a8a']];
+  let r=0;
+  blocks.forEach(([name,n,c])=>{
+    for(let k=0;k<n;k++){
+      for(let b=0;b<8;b++){
+        const x=60+b*PITCH*s, y=top+r*h;
+        const e=document.createElementNS(NS,'rect'); Object.entries({x:x+1,y:y+1,width:PITCH*s-2,height:h-2,fill:c,opacity:.55+.15*k,stroke:'#ddd','stroke-width':.5}).forEach(([a,v])=>e.setAttribute(a,v)); svg.appendChild(e);
+        if(r===0){ const t=document.createElementNS(NS,'text'); t.setAttribute('x',x+PITCH*s/2); t.setAttribute('y',top-6); t.setAttribute('fill','#ccc'); t.setAttribute('font-size',11); t.setAttribute('text-anchor','middle'); t.textContent='bit '+(7-b); svg.appendChild(t); }
+      }
+      const t=document.createElementNS(NS,'text'); t.setAttribute('x',4); t.setAttribute('y',top+r*h+h/2+4); t.setAttribute('fill','#ddd'); t.setAttribute('font-size',11); t.textContent=name+' '+(k+1); svg.appendChild(t);
+      r++;
+    }
+  });
+  const t=document.createElementNS(NS,'text'); t.setAttribute('x',60); t.setAttribute('y',top+r*h+18); t.setAttribute('fill','#aaa'); t.setAttribute('font-size',11);
+  t.textContent='Each stripe is one 93λ row spanning all 8 bits (1040λ). Every bit column is 130λ wide, so bit k of every row sits directly above bit k of the next.';
+  svg.appendChild(t);
+})();
+</script>
+</body>
+</html>

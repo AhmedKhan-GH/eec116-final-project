@@ -1,0 +1,112 @@
+"""Two-row bit-slice blocks at the 170-lambda bit pitch: full adder (fa) and safest DFF (dff).
+Each row is a flat cell built from library cells placed side by side; the cells' own m2 tracks are dropped and re-drawn
+per net (one m2 segment per net per track).  Nets that change track or leave the row use vertical metal3 columns.
+Row 1 sits on top (normal), row 2 below it flipped, sharing the GND rail.  Inputs enter the top edge and outputs
+leave the bottom edge on metal3."""
+import sys, itertools, shutil
+sys.argv = ['x', 'inv']
+exec(open('run_checks.py').read().split('\nresults = {}')[0])
+T, H0, fy = G.TRK, G.H0, G.fy
+P = 170
+
+def part(fn, kw, x0, nets):
+    c = fn(**kw); out = []
+    for (l, a, b, cc, d) in c.r:
+        if l != 'm2': out.append((l, a + x0, b, cc + x0, d))
+    vias = [(nets[n], x + x0, r) for (n, x, r) in getattr(c, 'vlog', [])]
+    return out, vias
+
+def row(name, parts, cols, W=P):
+    """parts: (gen, kwargs, x0, netmap); cols: (net, x, [tap rows], ext) ext subset of 'lo'/'hi' (local y=0 / y=H0)"""
+    c = G.Cell(name, W); segs = {}
+    for fn, kw, x0, nets in parts:
+        r, v = part(fn, kw, x0, nets); c.r += r
+        for (n, x, rr) in v: segs.setdefault((n, rr), []).append((x, x + 5))
+    for (n, x, taps, ext) in cols:
+        for rr in taps:
+            segs.setdefault((n, rr), []).append((x, x + 5)); c.R('m3c', x, T[rr], x + 5, T[rr] + 5)
+        ys = [T[rr] for rr in taps] + [T[rr] + 5 for rr in taps] + ([0] if 'lo' in ext else []) + ([H0] if 'hi' in ext else [])
+        c.R('m3', x, min(ys), x + 5, max(ys))
+    spans = {}
+    for (n, rr), xs in segs.items():
+        a, b = min(p[0] for p in xs), max(p[1] for p in xs); spans[(n, rr)] = (a, b); c.R('m2', a, T[rr], b, T[rr] + 5)
+    for (n1, r1), (a1, b1) in spans.items():                       # same-track segments of different nets must be >= 4 apart
+        for (n2, r2), (a2, b2) in spans.items():
+            if r1 == r2 and n1 < n2: assert b1 + 4 <= a2 or b2 + 4 <= a1, (name, r1, n1, n2, (a1, b1), (a2, b2))
+    xs = sorted((x, n) for (n, x, _, _) in cols)
+    for (x1, n1), (x2, n2) in zip(xs, xs[1:]): assert x2 - x1 >= 9, (name, n1, n2)
+    c.R('m1', 0, G.GND_Y[0], W, G.GND_Y[1]); c.R('m1', 0, G.VDD_Y[0], W, G.VDD_Y[1])
+    open(name + '_gen.tcl', 'w').write(c.tcl() + 'quit -noprompt\n'); magic(open(name + '_gen.tcl').read(), name + '_gen')
+    return spans
+
+def block(name, r1, r2, pins_top, pins_bot):
+    write_use_file(name + '_h', [(r1, 'r1', (1, 0, 0, 0, 1, H), (0, 0, P, H)), (r2, 'r2', (1, 0, 0, 0, -1, H), (0, 0, P, H))])
+    lab = ''.join(f'box {x+2} {2*H-1} {x+2} {2*H-1}\nlabel {n} c m3\n' for n, x in pins_top)
+    lab += ''.join(f'box {x+2} 1 {x+2} 1\nlabel {n} c m3\n' for n, x in pins_bot)
+    lab += f'box 1 {H+4} 1 {H+4}\nlabel GND c m1\nbox 1 {2*H-4} 1 {2*H-4}\nlabel Vdd c m1\nbox 1 4 1 4\nlabel Vdd c m1\n'
+    magic(HEAD + f'load {name}_h\nselect top cell\nflatten {name}\nload {name}\nbox -10 -10 {P+10} {2*H+10}\nerase labels\n' + lab
+          + f'save {name}\nquit -noprompt\n', name + '_gen')
+    n, why = drc_count(magic(drc_script(name), name + '_drc')); print(name, 'DRC', n, why[:400])
+    write_use_file(name + '_pair', [(name, 'a0', (1, 0, 0, 0, 1, 0), (0, 0, P, 2*H)), (name, 'a1', (1, 0, P, 0, 1, 0), (0, 0, P, 2*H))])
+    n2, why2 = drc_count(magic(drc_script(name + '_pair'), name + '_pair_drc')); print(name, 'DRC pair', n2, why2[:400])
+    print(name, 'special', special(name + '.mag')[0], special(name + '_pair.mag')[0])
+    magic(HEAD + f'load {name}\nextract all\next2sim labels on\next2sim\nquit -noprompt\n', name + '_ext')
+    dev = parse_sim(name + '.sim'); print(name, 'devices', len(dev), sorted(set((t, L, w) for t, g, s, d, L, w in dev)))
+
+# ---------------- full adder ----------------
+# row 1: inv2 (A,B) | tg2 XOR1 (S=A, Sbar=Abar, D0=B, D1=Bbar -> P) | nand2 (A,B) | inv (Cin)
+_=row('fa_r1', [
+    (G.inv2, dict(rA=1, rB=4, rAb=2, rBb=3), 0, dict(A='A', B='B', Abar='Abar', Bbar='Bbar')),
+    (G.tg2, {}, 40, dict(Y='P', S='A', Sbar='Abar', D0='B', D1='Bbar')),
+    (G.nand2, dict(rA=1, rB=4, rY=2), 100, dict(A='A', B='B', Y='nAB')),
+    (G.inv, dict(rA=2, rY=3), 140, dict(A='Cin', Y='Cbar'))],
+    [('A', 24, [1], 'hi'), ('B', 33, [4], 'hi'), ('P', 72, [0], 'lo'), ('nAB', 116, [2], 'lo'),
+     ('Cin', 152, [2], 'lo hi'), ('Cbar', 164, [3], 'lo')])
+# row 2 (flipped): inv (P) | tg2 XOR2 (S=P, Sbar=Pbar, D0=Cin, D1=Cbar -> Sum) | nand2 (P,Cin) | nand2 (nAB,nPC) -> Cout
+_=row('fa_r2', [
+    (G.inv, dict(rA=1, rY=2), 0, dict(A='P', Y='Pbar')),
+    (G.tg2, {}, 30, dict(Y='Sum', S='P', Sbar='Pbar', D0='Cin', D1='Cbar')),
+    (G.nand2, dict(rA=1, rB=4, rY=2), 90, dict(A='P', B='Cin', Y='nPC')),
+    (G.nand2, dict(rA=0, rB=2, rY=0), 130, dict(A='nAB', B='nPC', Y='Cout'))],
+    [('P', 72, [1], 'lo'), ('nAB', 116, [0], 'lo'), ('Cin', 152, [4], 'lo'), ('Cbar', 164, [3], 'lo'),
+     ('Sum', 62, [0], 'hi'), ('Cout', 143, [0], 'hi')])
+_=block('fa', 'fa_r1', 'fa_r2', [('A', 24), ('B', 33), ('Cin', 152)], [('Sum', 62), ('Cout', 143)])
+
+# ---------------- safest DFF ----------------
+# row 1 (master): inv2 clock buffers CLK->phib->ph | tg2 (S=ph: D0=D at clk low, D1=Fm at clk high) -> M |
+#                 inv2 (M->J1, J1->Fm) | inv isolation J1->J2
+_=row('dff_r1', [
+    (G.muxdrv, {}, 0, dict(SEL='CLK', Sbar='phib', S='ph')),
+    (G.tg2, {}, 40, dict(Y='M', S='ph', Sbar='phib', D0='D', D1='Fm')),
+    (G.inv2, dict(rA=0, rB=2, rAb=2, rBb=3), 100, dict(A='M', B='J1', Abar='J1', Bbar='Fm')),
+    (G.inv, dict(rA=2, rY=3), 140, dict(A='J1', Y='J2'))],
+    [('CLK', 23, [0], 'hi'), ('phib', 33, [2], 'lo'), ('ph', 42, [1], 'lo'), ('D', 58, [4], 'hi'), ('J2', 164, [3], 'lo')])
+# row 2 (slave, flipped): tg2 (S=ph: D1=J2 at clk high, D0=Fs at clk low) -> Sn | inv2 (Sn->X, X->Fs) | inv X->Q | filler
+_=row('dff_r2', [
+    (G.tg2, {}, 0, dict(Y='Sn', S='ph', Sbar='phib', D0='Fs', D1='J2')),
+    (G.inv2, dict(rA=0, rB=2, rAb=2, rBb=4), 60, dict(A='Sn', B='X', Abar='X', Bbar='Fs')),
+    (G.inv, dict(rA=2, rY=0), 100, dict(A='X', Y='Q'))] + [(G.fill10, {}, 130 + 10 * k, {}) for k in range(4)],
+    [('phib', 33, [2], 'lo'), ('ph', 42, [1], 'lo'), ('J2', 164, [3], 'lo'), ('X', 88, [2], 'hi'), ('Q', 124, [0], 'hi')])
+_=block('dff', 'dff_r1', 'dff_r2', [('CLK', 23), ('D', 58)], [('Q', 124), ('Qb', 88)])
+
+# ---------------- irsim ----------------
+vecs = [dict(A=a, B=b, Cin=c) for a, b, c in itertools.product((0, 1), repeat=3)]
+ok, res, out = run_table('fa', ['A', 'B', 'Cin', 'Sum', 'Cout'], vecs,
+                         lambda v: {'Sum': v['A'] ^ v['B'] ^ v['Cin'], 'Cout': int(v['A'] + v['B'] + v['Cin'] >= 2)})
+print('fa irsim', sum(r[3] for r in res), '/', len(res), [r for r in res if not r[3]][:3])
+# DFF: positive edge.  Each step: set D with CLK low, then raise CLK; check Q after the edge, then change D while CLK high (must hold)
+seq = [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0]
+cmd = ['stepsize 100', 'h Vdd', 'l GND', 'l CLK', 'l D', 's', 'h CLK', 's', 'l CLK', 's']
+exp = []
+for d in seq:
+    cmd += ['l CLK', 's', drive('D', d), 's', 'd D CLK Q Qb']; exp.append(None)          # clk falls, then D changes (clk low): Q holds old
+    cmd += ['h CLK', 's', 'd D CLK Q Qb']; exp.append(d)                                 # rising edge: Q = D
+    cmd += [drive('D', 1 - d), 's', 'd D CLK Q Qb']; exp.append(d)                       # D changes while clk high: Q holds
+rows = read_d(irsim('dff', cmd)); good = 0; prevq = 0; bad = []
+for e, r in zip(exp, rows):
+    want = prevq if e is None else e
+    if r.get('Q') == str(want) and r.get('Qb') == str(1 - want): good += 1
+    else: bad.append((e, r))
+    if e is not None: prevq = e
+print('dff irsim', good, '/', len(exp), len(rows), bad[:3])
+for n in ('fa', 'dff'): shutil.copy(n + '.mag', f'../cells/{n}.mag')

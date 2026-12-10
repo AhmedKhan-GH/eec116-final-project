@@ -1,0 +1,18 @@
+lambda	0.09	; microns/lambda (course SCN6M_DEEP, lambda = 0.09 um)
+capga	0.024	; gate cap pF/um^2: 7 fF for a 12/6 lambda inverter (18 x 2 lambda^2)
+capda 0
+capdp 0
+cappda 0
+cappdp 0
+lowthresh 0.4
+highthresh 0.6
+cntpullup 0
+diffperim 0
+subparea 0
+diffext 0
+resistance n-channel dynamic-low   1   0.2   2534.80
+resistance p-channel dynamic-high   6.9   0.2    899.15
+resistance n-channel static   1   0.2   3415.50
+resistance p-channel static   6.9   0.2   1154.06
+resistance n-channel dynamic-high   1   0.2   7651.60
+resistance p-channel dynamic-low   6.9   0.2   3322.10

@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use nand2 n0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 40 93
+use inv i0
+timestamp 0
+transform 1 0 40 0 1 0
+box 40 0 70 93
+<< end >>

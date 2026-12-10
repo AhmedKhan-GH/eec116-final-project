@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use inv a0
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 36 102
+use inv a1
+timestamp 0
+transform 1 0 0 0 -1 0
+box -6 -102 36 5
+<< end >>

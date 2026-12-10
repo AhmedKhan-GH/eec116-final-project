@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use tg2 a0
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 66 102
+use tg2 a1
+timestamp 0
+transform 1 0 60 0 1 0
+box 54 -5 126 102
+<< end >>

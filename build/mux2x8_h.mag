@@ -1,0 +1,40 @@
+magic
+tech scmos
+timestamp 0
+use buf drv
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 40 93
+use tg2 m0
+timestamp 0
+transform 1 0 40 0 1 0
+box 40 0 100 93
+use tg2 m1
+timestamp 0
+transform 1 0 100 0 1 0
+box 100 0 160 93
+use tg2 m2
+timestamp 0
+transform 1 0 160 0 1 0
+box 160 0 220 93
+use tg2 m3
+timestamp 0
+transform 1 0 220 0 1 0
+box 220 0 280 93
+use tg2 m4
+timestamp 0
+transform 1 0 280 0 1 0
+box 280 0 340 93
+use tg2 m5
+timestamp 0
+transform 1 0 340 0 1 0
+box 340 0 400 93
+use tg2 m6
+timestamp 0
+transform 1 0 400 0 1 0
+box 400 0 460 93
+use tg2 m7
+timestamp 0
+transform 1 0 460 0 1 0
+box 460 0 520 93
+<< end >>

@@ -1,0 +1,16 @@
+magic
+tech scmos
+timestamp 0
+use and2 a0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 70 93
+use and2 a1
+timestamp 0
+transform 1 0 70 0 1 0
+box 70 0 140 93
+use and2 a2
+timestamp 0
+transform 1 0 0 0 -1 186
+box 0 93 70 186
+<< end >>

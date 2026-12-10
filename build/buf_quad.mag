@@ -1,0 +1,28 @@
+magic
+tech scmos
+timestamp 0
+use buf q00
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 46 102
+use buf q01
+timestamp 0
+transform 1 0 0 0 -1 186
+box -6 84 46 191
+use buf q02
+timestamp 0
+transform 1 0 0 0 1 186
+box -6 181 46 288
+use buf q10
+timestamp 0
+transform 1 0 40 0 1 0
+box 34 -5 86 102
+use buf q11
+timestamp 0
+transform 1 0 40 0 -1 186
+box 34 84 86 191
+use buf q12
+timestamp 0
+transform 1 0 40 0 1 186
+box 34 181 86 288
+<< end >>

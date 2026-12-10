@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEC 116 Checkoff Guide</title>
+<meta name="claude:search" content="A step-by-step checkoff guide for an EEC 116 VLSI final project. It lists, for each graded deliverable, what to show the TA, the exact magic and irsim commands to type, and what a passing result looks like. Plain black-on-white memo layout with command blocks and copy buttons, like a lab procedure sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain lab procedure sheet, calm and exact
+   IDEA: the printed checkoff handout a TA would follow line by line
+   PICTURE: the checkoff run itself, as one numbered command sequence at the top
+   COLOUR and TYPE: black on white, one blue accent for commands; Inter + JetBrains Mono
+   LAYOUT: one 780px column, section links, a block per deliverable */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111418,#e9ecef);--mute:light-dark(#5b636b,#9aa3ab);--line:light-dark(#dde1e5,#2b3036);--code:light-dark(#f3f5f8,#1b1f24);--acc:light-dark(#0a5cff,#6ea0ff);--ok:light-dark(#0b7a3b,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:780px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 80px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:48px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}.lead{font-size:17px;color:var(--mute);margin-bottom:20px}
+.scroll{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 8px;font-size:14px}
+.scroll a{color:var(--acc);text-decoration:none}.scroll a:hover{text-decoration:underline}
+.cmd{position:relative;margin:10px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+pre .c{color:var(--mute)}
+.copy{position:absolute;top:6px;right:6px;font:600 12px Inter,sans-serif;padding:6px 10px;min-height:32px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc)}
+code{font:14px "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}td.n{text-align:right;white-space:nowrap}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+.tag{display:inline-block;font-size:13px;color:var(--mute);margin-left:6px;font-weight:400}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0;color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Checkoff guide</h1>
+<p class="lead">What to show the TA for each deliverable, the exact commands to type, and what a pass looks like.</p>
+
+<nav class="scroll">
+<a href="#run">The checkoff run</a><a href="#prep">Before the meeting</a><a href="#a">(a) Clock driver</a><a href="#b">(b) Output pad driver</a>
+<a href="#c">(c) Floorplan</a><a href="#d">(d) Core layout</a><a href="#e">(e) Chip layout</a><a href="#f">(f) Core tests</a>
+<a href="#g">(g) Top tests</a><a href="#h">(h) Clock rate</a><a href="#i">(i) Performance</a><a href="#magic">Magic</a><a href="#questions">Questions</a><a href="#numbers">Key numbers</a>
+</nav>
+
+<h2 id="run">The checkoff run</h2>
+<p>The TA downloads your zip from Canvas and runs these steps while you watch. Deliverables (d) through (h) all come out of this one run.</p>
+<div class="cmd"><pre>mkdir student_name
+mv download.zip student_name/
+cd student_name/
+unzip download.zip
+rm *.ext *.sim tbtest.cmd 1clk.cmd     <span class="c"># removes nothing of yours: the zip has none</span>
+less mysetup.cmd                       <span class="c"># TA checks: stepsize 3.18</span>
+cp ../tbtest.cmd ../1clk.cmd ./        <span class="c"># fresh course copies</span>
+magic116 top.mag                       <span class="c"># inspect, then type: extract all   then: quit</span>
+ext2sim116 top                         <span class="c"># builds top.sim</span>
+irsim116 top.sim @ tbtest.cmd          <span class="c"># full test at stepsize 3.18</span></pre></div>
+<table>
+<thead><tr><th>Output to watch</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td>Extraction finishes with no <code>warning</code> lines</td><td class="pass">Pass</td></tr>
+<tr><td>irsim prints only <code>time = …</code> lines and the analyzer window opens</td><td class="pass">Pass</td></tr>
+<tr><td><code>Assertion failed on 'acc' …</code></td><td class="fail">Wrong output value</td></tr>
+<tr><td><code>there are N pending events</code></td><td class="fail">Stepsize too short</td></tr>
+</tbody>
+</table>
+<p>The analyzer shows <code>clk</code>, <code>ina</code>, <code>clr</code>, <code>zer0</code>, <code>acc</code> and <code>max</code>. The test runs 94 asserts.</p>
+
+<h2 id="prep">Before the meeting</h2>
+<ol class="steps">
+<li>Upload <code>submit/eec116_final.zip</code> to Canvas before the deadline. It holds 24 <code>.mag</code> files and <code>mysetup.cmd</code>.</li>
+<li>On a course workstation, do the checkoff run yourself on a fresh copy of the zip. This is the only test still not done with <code>irsim116</code>.</li>
+<li>Print the Key Results Summary Sheet and the report pages for the clock driver, output pad driver and floorplan.</li>
+</ol>
+<div class="cmd"><pre>mkdir ~/practice && cd ~/practice
+cp /path/to/eec116_final.zip . && unzip eec116_final.zip
+cp /path/to/course/tbtest.cmd /path/to/course/1clk.cmd ./
+magic116 top.mag        <span class="c"># type: extract all   then: quit</span>
+ext2sim116 top
+irsim116 top.sim @ tbtest.cmd</pre></div>
+<h3>Shortcut: one script</h3>
+<p>Copy <code>submit/run_checkoff.sh</code> and the zip to the workstation, with fresh <code>tbtest.cmd</code> and <code>1clk.cmd</code> beside them. It runs the steps above and prints PASS or FAIL. An optional stepsize tries another value without changing the zip.</p>
+<div class="cmd"><pre>./run_checkoff.sh             <span class="c"># stepsize from the zip (3.18)</span>
+./run_checkoff.sh 3.17        <span class="c"># expect FAIL: 1 pending event</span>
+./run_checkoff.sh 3.20        <span class="c"># try a safer value</span></pre></div>
+<p>To change the submitted stepsize, run this in <code>submit/</code>. It edits <code>mysetup.cmd</code>, rebuilds the zip, keeps the old one, and reruns the check:</p>
+<div class="cmd"><pre>./set_stepsize.sh 3.20</pre></div>
+<p>Then upload the new zip, and update the summary sheet: delay, clock rate (1000 ÷ stepsize MHz) and area × delay (14,386.6 × stepsize).</p>
+<p class="note">If <code>irsim116</code> shows pending events at 3.18, raise <code>stepsize</code> in <code>mysetup.cmd</code> until it runs clean, rezip and re-upload before the deadline. A wrong stepsize can cost the functional points as well as (h).</p>
+
+<h2 id="a">(a) Clock driver <span class="tag">10 pts · paper</span></h2>
+<p>Hand over the clock driver pages (section 3.11): the calculation and the schematic with widths.</p>
+<p>Say: the load is 141.4&nbsp;fF (101.1 of flip-flop gates, 35.6 of metal6 rows, 4.7 of the metal5 spine). Two inverters, 12λ/6λ then 54λ/27λ, each with a fanout of 4.5, under the limit of 6, no inversion.</p>
+<p>To show it in magic:</p>
+<div class="cmd"><pre>load drv_clk</pre></div>
+
+<h2 id="b">(b) Output pad driver <span class="tag">10 pts · paper</span></h2>
+<p>Hand over the output pad driver pages (section 3.12).</p>
+<p>Say: four inverters, 12/6, 72/36, 432/216, 2592/1296, with fanouts 6, 6, 6 and 5.95 into the 9&nbsp;pF pad, under the limit of 8. The last NMOS and PMOS are at least 100λ apart, each in its own guard ring.</p>
+<div class="cmd"><pre>load drv_out</pre></div>
+
+<h2 id="c">(c) Floorplan <span class="tag">10 pts · paper</span></h2>
+<p>Hand over the core floorplan page (section 4.1). Each block is named, with its cell, count and size; the core is 1530λ × 1116λ.</p>
+
+<h2 id="d">(d) Core layout <span class="tag">20 pts · magic</span></h2>
+<p>In the magic window the TA opened, type:</p>
+<div class="cmd"><pre>load core
+select top cell
+expand
+drc check
+drc catchup               <span class="c"># wait for the check to finish</span>
+drc count total          <span class="c"># expect 0</span></pre></div>
+<p>Point out the rows: input reg, subtractor, adder, mux and AND, max reg, acc reg, with the clear, zero and clock driver column on the right.</p>
+
+<h2 id="e">(e) Chip layout <span class="tag">20 pts · magic</span></h2>
+<div class="cmd"><pre>load chip
+select top cell
+expand
+drc check
+drc catchup               <span class="c"># wait for the check to finish</span>
+drc count total          <span class="c"># expect 0</span></pre></div>
+<p>Point out the 47 pads in one ring, the four power rings, the metal6 core grid, and the core in the middle. Inputs are on the top, <code>acc</code>, <code>zero</code> and <code>clk</code> on the bottom, <code>max</code> on the sides.</p>
+
+<h2 id="f">(f) Core tests <span class="tag">125 pts · irsim</span></h2>
+<p>The spec runs the final tests on <code>top.mag</code>, so the checkoff run covers this. If the TA asks to see <code>core</code> on its own, the same test file works on it:</p>
+<div class="cmd"><pre>magic116 core.mag        <span class="c"># type: extract all   then: quit</span>
+ext2sim116 core
+irsim116 core.sim @ tbtest.cmd</pre></div>
+<p>Expect no failed asserts and no pending events at 3.18. This was checked on the submitted zip.</p>
+
+<h2 id="g">(g) Top tests <span class="tag">50 pts · irsim</span></h2>
+<p>This is the last line of the checkoff run. <code>top.mag</code> is the chip with a 9&nbsp;pF <code>ninepF</code> load on each of the 17 outputs.</p>
+<div class="cmd"><pre>irsim116 top.sim @ tbtest.cmd</pre></div>
+<p>Pass: the run ends with no <code>Assertion failed</code> and no <code>pending events</code> lines.</p>
+
+<h2 id="h">(h) Maximum clock rate <span class="tag">25 pts · irsim</span></h2>
+<p>The checkoff run already uses <code>stepsize 3.18</code> from <code>mysetup.cmd</code>, so a clean run proves 3.18&nbsp;ns. One clock cycle is two steps, 6.36&nbsp;ns. The rate is 1 / 3.18&nbsp;ns = 314&nbsp;MHz.</p>
+<p>To show that 3.18 is the minimum, rerun one step shorter, then put it back:</p>
+<div class="cmd"><pre>sed -i 's/^stepsize .*/stepsize 3.17/' mysetup.cmd
+irsim116 top.sim @ tbtest.cmd       <span class="c"># expect: there are 1 pending events</span>
+sed -i 's/^stepsize .*/stepsize 3.18/' mysetup.cmd</pre></div>
+
+<h2 id="i">(i) Performance <span class="tag">150 pts · summary sheet</span></h2>
+<p>Hand over the Key Results Summary Sheet. To show the core area in magic:</p>
+<div class="cmd"><pre>load core
+select top cell
+box                      <span class="c"># prints 1583 x 1122 lambda = 142.47 x 100.98 um</span></pre></div>
+<table class="stack">
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Area</td><td>142.47 µm × 100.98 µm = 14,386.6 µm²</td></tr>
+<tr><td>Delay</td><td>3.18 ns</td></tr>
+<tr><td>Area × delay</td><td>45,750 µm²·ns</td></tr>
+</tbody>
+</table>
+
+<h2 id="magic">Getting around in magic</h2>
+<p>These are magic's default bindings. Press <code>:</code> to type a command in the layout window.</p>
+<h3>Open and expand</h3>
+<div class="cmd"><pre>magic116 top.mag        <span class="c"># from the shell</span>
+:load core              <span class="c"># switch cell: core, chip, drv_out, drv_in, dff, fa ...</span>
+:select top cell
+:expand                 <span class="c"># expand everything</span></pre></div>
+<p>With the keyboard: <code>v</code> to see the whole cell, left-click the bottom-left corner and right-click the top-right corner to box it, then <code>x</code>.</p>
+<h3>Mouse</h3>
+<table class="stack">
+<thead><tr><th>Action</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>Left click</td><td>Moves the box's lower-left corner to the cursor</td></tr>
+<tr><td>Right click</td><td>Sets the box's upper-right corner</td></tr>
+<tr><td>Wheel</td><td>Scrolls up and down; Shift + wheel scrolls left and right</td></tr>
+<tr><td>Ctrl + wheel</td><td>Zooms</td></tr>
+<tr><td>Middle click</td><td class="fail">Paints: avoid</td></tr>
+</tbody>
+</table>
+<h3>Keys</h3>
+<table class="stack">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>View the whole cell</td></tr>
+<tr><td><code>z</code> / <code>Z</code></td><td>Zoom in / out</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>Zoom to the box</td></tr>
+<tr><td>Arrows</td><td>Scroll; Shift + arrow scrolls further</td></tr>
+<tr><td><code>x</code> / <code>X</code></td><td>Expand / unexpand cells under the box</td></tr>
+<tr><td><code>Ctrl+X</code></td><td>Toggle expand on the selected cell</td></tr>
+<tr><td><code>i</code></td><td>Select the cell under the cursor</td></tr>
+<tr><td><code>s</code></td><td>Select what is under the cursor</td></tr>
+<tr><td><code>,</code></td><td>Clear the selection</td></tr>
+<tr><td><code>/</code></td><td>Show what is under the box</td></tr>
+<tr><td><code>?</code></td><td>Explain the DRC error under the box</td></tr>
+<tr><td><code>&gt;</code> / <code>&lt;</code></td><td>Go into a cell / come back out</td></tr>
+</tbody>
+</table>
+<h3>Commands</h3>
+<div class="cmd"><pre>:drc check
+:drc catchup
+:drc count total        <span class="c"># expect 0</span>
+:box                    <span class="c"># box size in lambda and microns</span>
+:what                   <span class="c"># layers and cells under the box</span>
+:extract all</pre></div>
+<p class="note">Do not press <code>d</code> (delete), <code>m</code> (move), <code>c</code> (copy), <code>p</code> (paint) or <code>w</code> (write all) during the checkoff: they change or save the layout. <code>u</code> undoes.</p>
+<h3>Things to practice finding</h3>
+<ul>
+<li>The core rows, and the clock driver at the bottom right of the core</li>
+<li>The metal6 clock rows and the metal5 spine</li>
+<li>The two clock-buffer inverters inside a flip-flop</li>
+<li>The output driver's guard rings and the 100λ gap in its last inverter</li>
+<li>The four power rings, the metal6 core grid, and a <code>pad_out_side</code> with its upright driver</li>
+</ul>
+
+<h2 id="questions">Questions to expect</h2>
+<table class="stack">
+<thead><tr><th>Topic</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Data flow</td><td>The input register latches <code>in</code>. The subtractor compares it with <code>max</code>, and its carry tells which is larger. The mux picks the larger into the max register. The adder adds <code>in</code> into <code>acc</code>. The NOR8 detects zero. <code>clear</code> resets everything through the AND gates.</td></tr>
+<tr><td>Flip-flop</td><td>The "safest" positive-edge design, with two clock-buffer inverters in each cell</td></tr>
+<tr><td>Transmission gates</td><td>Only in the mux and full adder, which the spec allows</td></tr>
+<tr><td>Clock driver</td><td>12/6 then 54/27, fanout 4.5 (limit 6), 141.4 fF of load, two inverters so no inversion</td></tr>
+<tr><td>Output driver</td><td>Four inverters, fanouts 6, 6, 6, 5.95 (limit 8); last NMOS and PMOS at least 100λ apart in guard rings</td></tr>
+<tr><td>Pads</td><td>7 VddIo and 7 GndIo from one per 4 outputs and one per 6 inputs; 3 VddCore, 3 GndCore; <code>pad_out_side</code> keeps poly vertical</td></tr>
+<tr><td>Stepsize</td><td>One clock cycle is two steps; 3.18 ns is the shortest with no pending events, so 314 MHz</td></tr>
+<tr><td>Area</td><td>Core box 1583λ × 1122λ = 14,386.6 µm²</td></tr>
+</tbody>
+</table>
+
+<h2 id="numbers">Key numbers</h2>
+<table class="stack">
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Stepsize</td><td>3.18 ns (3.17 gives 1 pending event)</td></tr>
+<tr><td>Clock rate</td><td>314 MHz</td></tr>
+<tr><td>Core</td><td>1583λ × 1122λ, 14,386.6 µm²</td></tr>
+<tr><td>Chip</td><td>16210λ × 16210λ, 1459 µm × 1459 µm</td></tr>
+<tr><td>Pads</td><td>27 signal, 7 VddIo, 7 GndIo, 3 VddCore, 3 GndCore, 4 corners</td></tr>
+<tr><td>Transistors (top)</td><td>3092</td></tr>
+<tr><td>DRC</td><td>0 on core, chip and top</td></tr>
+<tr><td>Extraction</td><td>0 warnings</td></tr>
+</tbody>
+</table>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cmd')){
+  const btn=document.createElement('button');btn.className='copy';btn.type='button';btn.textContent='Copy';
+  btn.addEventListener('click',async()=>{
+    const t=[...b.querySelector('pre').childNodes].map(n=>n.nodeType===1&&n.classList.contains('c')?'':n.textContent).join('').replace(/[ \t]+$/gm,'');
+    try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy'}
+    setTimeout(()=>{btn.textContent='Copy'},1600)});
+  b.appendChild(btn)}
+}</script>
+</body>
+</html>

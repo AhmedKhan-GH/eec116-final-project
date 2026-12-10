@@ -1,0 +1,16 @@
+magic
+tech scmos
+timestamp 0
+use mux a0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 130 93
+use mux a1
+timestamp 0
+transform 1 0 130 0 1 0
+box 130 0 260 93
+use mux a2
+timestamp 0
+transform 1 0 0 0 -1 186
+box 0 93 130 186
+<< end >>

@@ -1,0 +1,58 @@
+% Cell template figure, removed from final_report.tex. Restore with \input{fig/cell_template.tex}.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.075cm,y=0.075cm,font=\scriptsize]
+  \fill[yellow!10] (-6,46) rectangle (56,96); \draw[gray,dashed] (-6,46) rectangle (56,96);
+  \fill[blue!4] (-6,-5) rectangle (56,46);    \draw[gray,dashed] (-6,-5) rectangle (56,46);
+  \node[anchor=west,gray] at (57,70) {nwell};
+  \node[anchor=west,gray] at (57,22) {pwell};
+  \fill[blue!35] (0,0) rectangle (50,8);   \node at (25,4) {GND (metal1)};
+  \fill[blue!35] (0,85) rectangle (50,93); \node at (25,89) {Vdd (metal1)};
+  \fill[green!55!black!60] (3,11) rectangle (47,15); \node[anchor=west] at (57,13) {ndiff, $W_n = 4\lambda$};
+  \fill[brown!70] (3,76) rectangle (47,82);         \node[anchor=west] at (57,79) {pdiff, $W_p = 6\lambda$};
+  \foreach \y in {24,33,42,51,60}{\fill[magenta!45] (0,\y) rectangle (50,\y+5);}
+  \node[anchor=west] at (57,44.5) {5 metal2 tracks};
+  \foreach \x in {0,40}{\fill[red!25] (\x,8) rectangle (\x+2,85);}
+  \foreach \x in {10,20,30}{\fill[red!75] (\x,8) rectangle (\x+2,85);}
+  \draw[gray] (-12,0) -- (-2,0);
+  \node[anchor=east,font=\tiny] at (-13,4.0) {8 (GND)};
+  \draw[gray] (-12,8) -- (-2,8);
+  \node[anchor=east,font=\tiny] at (-13,9.5) {3};
+  \draw[gray] (-12,11) -- (-2,11);
+  \node[anchor=east,font=\tiny] at (-13,13.0) {4 (ndiff)};
+  \draw[gray] (-12,15) -- (-2,15);
+  \node[anchor=east,font=\tiny] at (-13,19.5) {9};
+  \draw[gray] (-12,24) -- (-2,24);
+  \node[anchor=east,font=\tiny] at (-13,26.5) {5};
+  \draw[gray] (-12,29) -- (-2,29);
+  \node[anchor=east,font=\tiny] at (-13,31.0) {4};
+  \draw[gray] (-12,33) -- (-2,33);
+  \node[anchor=east,font=\tiny] at (-13,35.5) {5};
+  \draw[gray] (-12,38) -- (-2,38);
+  \node[anchor=east,font=\tiny] at (-13,40.0) {4};
+  \draw[gray] (-12,42) -- (-2,42);
+  \node[anchor=east,font=\tiny] at (-13,44.5) {5};
+  \draw[gray] (-12,47) -- (-2,47);
+  \node[anchor=east,font=\tiny] at (-13,49.0) {4};
+  \draw[gray] (-12,51) -- (-2,51);
+  \node[anchor=east,font=\tiny] at (-13,53.5) {5};
+  \draw[gray] (-12,56) -- (-2,56);
+  \node[anchor=east,font=\tiny] at (-13,58.0) {4};
+  \draw[gray] (-12,60) -- (-2,60);
+  \node[anchor=east,font=\tiny] at (-13,62.5) {5};
+  \draw[gray] (-12,65) -- (-2,65);
+  \node[anchor=east,font=\tiny] at (-13,70.5) {11};
+  \draw[gray] (-12,76) -- (-2,76);
+  \node[anchor=east,font=\tiny] at (-13,79.0) {6 (pdiff)};
+  \draw[gray] (-12,82) -- (-2,82);
+  \node[anchor=east,font=\tiny] at (-13,83.5) {3};
+  \draw[gray] (-12,85) -- (-2,85);
+  \node[anchor=east,font=\tiny] at (-13,89.0) {8 (Vdd)};
+  \draw[gray] (-12,93) -- (-2,93);
+  \draw[<->] (-12,-3) -- (-12,93);
+  \node[anchor=north,font=\tiny] at (-17,-3) {rows ($\lambda$)};
+  \draw[<->] (10,-9) -- (20,-9) node[midway,below] {$10\lambda$ pitch};
+  \draw[<->] (22,19) -- (30,19) node[midway,above] {$8\lambda$};
+  \draw[<->] (100,0) -- (100,93) node[pos=0.55,right] {$H = 93\lambda$};
+\end{tikzpicture}
+\caption{Cell template.}
+\end{figure}

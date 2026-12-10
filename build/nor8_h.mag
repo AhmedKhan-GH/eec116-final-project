@@ -1,0 +1,16 @@
+magic
+tech scmos
+timestamp 0
+use nor4 a
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 60 93
+use and2 c
+timestamp 0
+transform 1 0 60 0 1 0
+box 60 0 130 93
+use nor4 b
+timestamp 0
+transform 1 0 130 0 1 0
+box 130 0 190 93
+<< end >>

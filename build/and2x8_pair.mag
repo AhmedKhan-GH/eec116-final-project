@@ -1,0 +1,16 @@
+magic
+tech scmos
+timestamp 0
+use and2x8 a0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 600 93
+use and2x8 a1
+timestamp 0
+transform 1 0 600 0 1 0
+box 600 0 1200 93
+use and2x8 a2
+timestamp 0
+transform 1 0 0 0 -1 186
+box 0 93 600 186
+<< end >>

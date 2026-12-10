@@ -1,0 +1,28 @@
+magic
+tech scmos
+timestamp 0
+use seldrv q00
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 76 102
+use seldrv q01
+timestamp 0
+transform 1 0 0 0 -1 186
+box -6 84 76 191
+use seldrv q02
+timestamp 0
+transform 1 0 0 0 1 186
+box -6 181 76 288
+use seldrv q10
+timestamp 0
+transform 1 0 70 0 1 0
+box 64 -5 146 102
+use seldrv q11
+timestamp 0
+transform 1 0 70 0 -1 186
+box 64 84 146 191
+use seldrv q12
+timestamp 0
+transform 1 0 70 0 1 186
+box 64 181 146 288
+<< end >>

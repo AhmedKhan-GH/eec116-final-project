@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use buf a0
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 46 102
+use buf a1
+timestamp 0
+transform 1 0 40 0 1 0
+box 34 -5 86 102
+<< end >>

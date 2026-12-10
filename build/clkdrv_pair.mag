@@ -1,0 +1,20 @@
+magic
+tech scmos
+timestamp 0
+use clkdrv a
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 80 93
+use clkdrv b
+timestamp 0
+transform 1 0 80 0 1 0
+box 80 0 160 93
+use clkdrv c
+timestamp 0
+transform 1 0 0 0 -1 186
+box 0 93 80 186
+use inv d
+timestamp 0
+transform 1 0 -30 0 1 0
+box -30 0 0 93
+<< end >>

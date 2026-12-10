@@ -1,0 +1,848 @@
+{
+ "inv": {
+  "W": 30,
+  "H": 99,
+  "drc_single": 0,
+  "drc_single_why": "",
+  "n_nmos": 1,
+  "n_pmos": 1,
+  "devices": [
+   [
+    "p",
+    "A",
+    "Vdd",
+    "Y",
+    2,
+    9
+   ],
+   [
+    "n",
+    "A",
+    "GND",
+    "Y",
+    2,
+    6
+   ]
+  ],
+  "netlist_match": true,
+  "netlist_expected": [
+   "('n', 'A', frozenset({'Y', 'GND'}))",
+   "('p', 'A', frozenset({'Y', 'Vdd'}))"
+  ],
+  "netlist_got": [
+   "('n', 'A', frozenset({'Y', 'GND'}))",
+   "('p', 'A', frozenset({'Y', 'Vdd'}))"
+  ],
+  "sizes_ok": true,
+  "irsim_ok": true,
+  "irsim_rows": [
+   [
+    {
+     "A": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "A": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "A": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ]
+  ],
+  "irsim_n": 3,
+  "irsim_pass": 3,
+  "special": "PASS",
+  "special_out": "inv.mag: poly cores=3 functional pieces=1 W=30 abut-gap=8\n  wells: [('nwell', (-6, 73, 36, 102), 1.45, 1, 2), ('pwell', (-6, -5, 36, 73), 1.86, 1, 2)]\n  pad-reduced spacings (contact pad protrusion, DRC-legal): values [6] rows 6\n  SPECIAL RULES: PASS\n",
+  "drc_pair": 0,
+  "drc_pair_why": "",
+  "special_pair": "PASS",
+  "drc_stack": 0,
+  "drc_stack_why": "",
+  "special_stack": "PASS",
+  "drc_stackG": 0,
+  "drc_stackG_why": "",
+  "drc_quad": 0,
+  "drc_quad_why": "",
+  "special_quad": "PASS"
+ },
+ "inv2": {
+  "W": 40,
+  "H": 99,
+  "drc_single": 0,
+  "drc_single_why": "",
+  "n_nmos": 2,
+  "n_pmos": 2,
+  "devices": [
+   [
+    "p",
+    "A",
+    "Abar",
+    "Vdd",
+    2,
+    9
+   ],
+   [
+    "n",
+    "B",
+    "GND",
+    "Bbar",
+    2,
+    6
+   ],
+   [
+    "n",
+    "A",
+    "Abar",
+    "GND",
+    2,
+    6
+   ],
+   [
+    "p",
+    "B",
+    "Vdd",
+    "Bbar",
+    2,
+    9
+   ]
+  ],
+  "netlist_match": true,
+  "netlist_expected": [
+   "('n', 'A', frozenset({'Abar', 'GND'}))",
+   "('n', 'B', frozenset({'Bbar', 'GND'}))",
+   "('p', 'A', frozenset({'Abar', 'Vdd'}))",
+   "('p', 'B', frozenset({'Bbar', 'Vdd'}))"
+  ],
+  "netlist_got": [
+   "('n', 'A', frozenset({'Abar', 'GND'}))",
+   "('n', 'B', frozenset({'Bbar', 'GND'}))",
+   "('p', 'A', frozenset({'Abar', 'Vdd'}))",
+   "('p', 'B', frozenset({'Bbar', 'Vdd'}))"
+  ],
+  "sizes_ok": true,
+  "irsim_ok": true,
+  "irsim_rows": [
+   [
+    {
+     "A": 0,
+     "B": 0
+    },
+    {
+     "Abar": "1",
+     "Bbar": "1"
+    },
+    {
+     "Abar": 1,
+     "Bbar": 1
+    },
+    true
+   ],
+   [
+    {
+     "A": 0,
+     "B": 1
+    },
+    {
+     "Abar": "1",
+     "Bbar": "0"
+    },
+    {
+     "Abar": 1,
+     "Bbar": 0
+    },
+    true
+   ],
+   [
+    {
+     "A": 1,
+     "B": 0
+    },
+    {
+     "Abar": "0",
+     "Bbar": "1"
+    },
+    {
+     "Abar": 0,
+     "Bbar": 1
+    },
+    true
+   ],
+   [
+    {
+     "A": 1,
+     "B": 1
+    },
+    {
+     "Abar": "0",
+     "Bbar": "0"
+    },
+    {
+     "Abar": 0,
+     "Bbar": 0
+    },
+    true
+   ]
+  ],
+  "irsim_n": 4,
+  "irsim_pass": 4,
+  "special": "PASS",
+  "special_out": "inv2.mag: poly cores=4 functional pieces=2 W=40 abut-gap=8\n  wells: [('nwell', (-6, 73, 46, 102), 1.79, 1, 2), ('pwell', (-6, -5, 46, 73), 1.5, 1, 2)]\n  pad-reduced spacings (contact pad protrusion, DRC-legal): values [6] rows 12\n  SPECIAL RULES: PASS\n",
+  "drc_pair": 0,
+  "drc_pair_why": "",
+  "special_pair": "PASS",
+  "drc_stack": 0,
+  "drc_stack_why": "",
+  "special_stack": "PASS",
+  "drc_stackG": 0,
+  "drc_stackG_why": "",
+  "drc_quad": 0,
+  "drc_quad_why": "",
+  "special_quad": "PASS"
+ },
+ "tg": {
+  "W": 30,
+  "H": 99,
+  "drc_single": 0,
+  "drc_single_why": "",
+  "n_nmos": 1,
+  "n_pmos": 1,
+  "devices": [
+   [
+    "p",
+    "Sbar",
+    "A",
+    "Y",
+    2,
+    9
+   ],
+   [
+    "n",
+    "S",
+    "A",
+    "Y",
+    2,
+    6
+   ]
+  ],
+  "netlist_match": true,
+  "netlist_expected": [
+   "('n', 'S', frozenset({'Y', 'A'}))",
+   "('p', 'Sbar', frozenset({'Y', 'A'}))"
+  ],
+  "netlist_got": [
+   "('n', 'S', frozenset({'Y', 'A'}))",
+   "('p', 'Sbar', frozenset({'Y', 'A'}))"
+  ],
+  "sizes_ok": true,
+  "irsim_ok": true,
+  "irsim_rows": [
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "A": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "A": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "A": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "A": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "A": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "A": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "A": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ]
+  ],
+  "irsim_n": 7,
+  "irsim_pass": 7,
+  "special": "PASS",
+  "special_out": "tg.mag: poly cores=3 functional pieces=2 W=30 abut-gap=8\n  wells: [('nwell', (-6, 73, 36, 102), 1.45, 1, 2), ('pwell', (-6, -5, 36, 73), 1.86, 1, 2)]\n  pad-reduced spacings (contact pad protrusion, DRC-legal): values [6] rows 12\n  SPECIAL RULES: PASS\n",
+  "drc_pair": 0,
+  "drc_pair_why": "",
+  "special_pair": "PASS",
+  "drc_stack": 0,
+  "drc_stack_why": "",
+  "special_stack": "PASS",
+  "drc_stackG": 0,
+  "drc_stackG_why": "",
+  "drc_quad": 0,
+  "drc_quad_why": "",
+  "special_quad": "PASS"
+ },
+ "tg2": {
+  "W": 50,
+  "H": 99,
+  "drc_single": 0,
+  "drc_single_why": "",
+  "n_nmos": 2,
+  "n_pmos": 2,
+  "devices": [
+   [
+    "p",
+    "S",
+    "D0",
+    "Y",
+    2,
+    9
+   ],
+   [
+    "n",
+    "S",
+    "Y",
+    "D1",
+    2,
+    6
+   ],
+   [
+    "n",
+    "Sbar",
+    "D0",
+    "Y",
+    2,
+    6
+   ],
+   [
+    "p",
+    "Sbar",
+    "Y",
+    "D1",
+    2,
+    9
+   ]
+  ],
+  "netlist_match": true,
+  "netlist_expected": [
+   "('n', 'S', frozenset({'D1', 'Y'}))",
+   "('n', 'Sbar', frozenset({'Y', 'D0'}))",
+   "('p', 'S', frozenset({'Y', 'D0'}))",
+   "('p', 'Sbar', frozenset({'D1', 'Y'}))"
+  ],
+  "netlist_got": [
+   "('n', 'S', frozenset({'Y', 'D1'}))",
+   "('n', 'Sbar', frozenset({'Y', 'D0'}))",
+   "('p', 'S', frozenset({'Y', 'D0'}))",
+   "('p', 'Sbar', frozenset({'Y', 'D1'}))"
+  ],
+  "sizes_ok": true,
+  "irsim_ok": true,
+  "irsim_rows": [
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 0,
+     "D1": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 0,
+     "D1": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 1,
+     "D1": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 1,
+     "D1": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 1,
+     "D1": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 0,
+     "D1": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "D0": 0,
+     "D1": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "D0": 0,
+     "D1": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "D0": 1,
+     "D1": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "D0": 1,
+     "D1": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "D0": 1,
+     "D1": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 1,
+     "Sbar": 0,
+     "D0": 0,
+     "D1": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 0,
+     "D1": 0
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 0,
+     "D1": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 1,
+     "D1": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 1,
+     "D1": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 1,
+     "D1": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "S": 0,
+     "Sbar": 1,
+     "D0": 0,
+     "D1": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ]
+  ],
+  "irsim_n": 18,
+  "irsim_pass": 18,
+  "special": "PASS",
+  "special_out": "tg2.mag: poly cores=5 functional pieces=4 W=50 abut-gap=8\n  wells: [('nwell', (-6, 73, 56, 102), 2.14, 1, 2), ('pwell', (-6, -5, 56, 73), 1.26, 1, 2)]\n  pad-reduced spacings (contact pad protrusion, DRC-legal): values [4, 6] rows 24\n  SPECIAL RULES: PASS\n",
+  "drc_pair": 0,
+  "drc_pair_why": "",
+  "special_pair": "PASS",
+  "drc_stack": 0,
+  "drc_stack_why": "",
+  "special_stack": "PASS",
+  "drc_stackG": 0,
+  "drc_stackG_why": "",
+  "drc_quad": 0,
+  "drc_quad_why": "",
+  "special_quad": "PASS"
+ },
+ "nand2": {
+  "W": 40,
+  "H": 99,
+  "drc_single": 0,
+  "drc_single_why": "",
+  "n_nmos": 2,
+  "n_pmos": 2,
+  "devices": [
+   [
+    "p",
+    "A",
+    "Y",
+    "Vdd",
+    2,
+    9
+   ],
+   [
+    "n",
+    "B",
+    "a_12_11#",
+    "Y",
+    2,
+    6
+   ],
+   [
+    "n",
+    "A",
+    "GND",
+    "a_12_11#",
+    2,
+    6
+   ],
+   [
+    "p",
+    "B",
+    "Vdd",
+    "Y",
+    2,
+    9
+   ]
+  ],
+  "netlist_match": true,
+  "netlist_expected": [
+   "('n', 'A', frozenset({'x', 'GND'}))",
+   "('n', 'B', frozenset({'Y', 'x'}))",
+   "('p', 'A', frozenset({'Y', 'Vdd'}))",
+   "('p', 'B', frozenset({'Y', 'Vdd'}))"
+  ],
+  "netlist_got": [
+   "('n', 'A', frozenset({'x', 'GND'}))",
+   "('n', 'B', frozenset({'Y', 'x'}))",
+   "('p', 'A', frozenset({'Y', 'Vdd'}))",
+   "('p', 'B', frozenset({'Y', 'Vdd'}))"
+  ],
+  "sizes_ok": true,
+  "irsim_ok": true,
+  "irsim_rows": [
+   [
+    {
+     "A": 0,
+     "B": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "A": 0,
+     "B": 1
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "A": 1,
+     "B": 0
+    },
+    {
+     "Y": "1"
+    },
+    {
+     "Y": 1
+    },
+    true
+   ],
+   [
+    {
+     "A": 1,
+     "B": 1
+    },
+    {
+     "Y": "0"
+    },
+    {
+     "Y": 0
+    },
+    true
+   ]
+  ],
+  "irsim_n": 4,
+  "irsim_pass": 4,
+  "special": "PASS",
+  "special_out": "nand2.mag: poly cores=4 functional pieces=2 W=40 abut-gap=8\n  wells: [('nwell', (-6, 73, 46, 102), 1.79, 1, 2), ('pwell', (-6, -5, 46, 73), 1.5, 1, 2)]\n  pad-reduced spacings (contact pad protrusion, DRC-legal): values [6] rows 12\n  SPECIAL RULES: PASS\n",
+  "drc_pair": 0,
+  "drc_pair_why": "",
+  "special_pair": "PASS",
+  "drc_stack": 0,
+  "drc_stack_why": "",
+  "special_stack": "PASS",
+  "drc_stackG": 0,
+  "drc_stackG_why": "",
+  "drc_quad": 0,
+  "drc_quad_why": "",
+  "special_quad": "PASS"
+ }
+}

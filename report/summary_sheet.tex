@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs,array}
+\pagestyle{empty}
+\renewcommand{\arraystretch}{1.5}
+\begin{document}
+\begin{center}{\Large\bfseries EEC 116 Final Project -- Key Results Summary Sheet}\end{center}
+\vspace{6pt}
+Name \rule{0.6\textwidth}{0.4pt}
+\vspace{10pt}
+
+\noindent Level of functionality:\\[4pt]
+\begin{tabular}{>{\raggedright}p{0.3\textwidth}p{0.6\textwidth}}
+\toprule
+8-bit registers & Works\\
+sub calculation & Works\\
+mux selector & Works\\
+zero calculation & Works\\
+acc calculation & Works\\
+max calculation & Works\\
+Test \texttt{core.mag} & Works: \texttt{tbtest.cmd}, all asserts pass\\
+Test \texttt{top.mag} & Works: \texttt{tbtest.cmd}, all asserts pass; extraction 0 errors, 0 warnings\\
+\bottomrule
+\end{tabular}
+
+\vspace{12pt}
+\noindent\texttt{core.mag} and \texttt{top.mag}:\\[4pt]
+\begin{tabular}{>{\raggedright}p{0.3\textwidth}p{0.6\textwidth}}
+\toprule
+\texttt{core.mag} smallest rect.\ box area & $X = 1583\lambda$, $Y = 1122\lambda$, $1\,776\,126\,\lambda^2$\newline
+$X = 142.47\,\mu$m, $Y = 100.98\,\mu$m, $14\,386.6\,\mu\mathrm{m}^2$\\
+\texttt{top.mag} minimum measured stepsize without pending events & 4.18\,ns\\
+\texttt{top.mag} maximum clock frequency & $1/4.18\,\mathrm{ns} = 239\,$MHz\\
+\texttt{core.mag} area $\times$ \texttt{top.mag} delay & $14\,386.6\,\mu\mathrm{m}^2 \times 4.18\,\mathrm{ns} = 60\,136\,\mu\mathrm{m}^2\cdot$ns\\
+\bottomrule
+\end{tabular}
+
+\vspace{12pt}
+\noindent\texttt{chip.mag}:\\[4pt]
+\begin{tabular}{>{\raggedright}p{0.3\textwidth}p{0.6\textwidth}}
+\toprule
+Smallest rect.\ box area & $X = 16210\lambda$, $Y = 16210\lambda$, $262\,764\,100\,\lambda^2$\newline
+$X = 1458.9\,\mu$m, $Y = 1458.9\,\mu$m, $2\,128\,389\,\mu\mathrm{m}^2$\\
+\bottomrule
+\end{tabular}
+\end{document}

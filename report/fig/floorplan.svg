@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="1236" viewBox="0 0 1750 1236">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="110" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="195.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="110" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="195.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="110" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="195.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="110" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="175.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="110" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="145.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="180" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="215.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="110" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="195.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="110" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="195.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="195.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 0</text>
+<rect x="280" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="365.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="280" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="365.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="280" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="365.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="280" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="345.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="280" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="315.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="350" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="385.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="280" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="365.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="280" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="365.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="365.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 1</text>
+<rect x="450" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="535.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="450" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="535.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="450" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="535.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="450" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="515.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="450" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="485.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="520" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="555.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="450" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="535.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="450" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="535.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="535.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 2</text>
+<rect x="620" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="705.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="620" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="705.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="620" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="705.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="620" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="685.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="620" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="655.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="690" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="725.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="620" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="705.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="620" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="705.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="705.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 3</text>
+<rect x="790" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="875.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="790" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="875.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="790" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="875.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="790" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="855.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="790" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="825.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="860" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="895.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="790" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="875.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="790" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="875.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="875.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 4</text>
+<rect x="960" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1045.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="960" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1045.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="960" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1045.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="960" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="1025.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="960" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="995.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="1030" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="1065.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="960" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1045.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="960" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1045.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="1045.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 5</text>
+<rect x="1130" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1215.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="1130" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1215.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="1130" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1215.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="1130" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="1195.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="1130" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="1165.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="1200" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="1235.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="1130" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1215.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="1130" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1215.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="1215.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 6</text>
+<rect x="1300" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1385.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Input reg</text>
+<rect x="1300" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1385.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="1300" y="422" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1385.0" y="515.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Adder</text>
+<rect x="1300" y="608" width="130" height="93" fill="#aae196" stroke="black" stroke-width="2.5"/>
+<text x="1365.0" y="654.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Mux</text>
+<rect x="1300" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="1335.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="1370" y="701" width="70" height="93" fill="#cdcdf0" stroke="black" stroke-width="2.5"/>
+<text x="1405.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">AND</text>
+<rect x="1300" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1385.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Max reg</text>
+<rect x="1300" y="980" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1385.0" y="1073.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Acc reg</text>
+<text x="1385.0" y="30" font-size="18" font-family="DejaVu Sans" text-anchor="middle">Bit 7</text>
+<rect x="1470" y="50" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1555.0" y="143.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Clear reg</text>
+<rect x="1470" y="236" width="170" height="186" fill="#96c3f0" stroke="black" stroke-width="2.5"/>
+<text x="1555.0" y="329.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Subtractor</text>
+<rect x="1470" y="608" width="40" height="93" fill="#f0dc78" stroke="black" stroke-width="2.5"/>
+<text x="1490.0" y="654.5" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1490.0 654.5)">Mux select</text>
+<rect x="1510" y="608" width="40" height="93" fill="#f0dc78" stroke="black" stroke-width="2.5"/>
+<text x="1530.0" y="654.5" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1530.0 654.5)">Clear driver</text>
+<rect x="1550" y="608" width="40" height="93" fill="#f0dc78" stroke="black" stroke-width="2.5"/>
+<text x="1570.0" y="654.5" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1570.0 654.5)">Clear driver</text>
+<rect x="1450" y="701" width="190" height="93" fill="#f0aac8" stroke="black" stroke-width="2.5"/>
+<text x="1545.0" y="747.5" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">NOR8</text>
+<rect x="1470" y="794" width="170" height="186" fill="#ffcd96" stroke="black" stroke-width="2.5"/>
+<text x="1555.0" y="887.0" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Zero reg</text>
+<rect x="1470" y="1073" width="80" height="93" fill="#f0dc78" stroke="black" stroke-width="2.5"/>
+<text x="1510.0" y="1110.875" font-size="15" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Clock</text>
+<text x="1510.0" y="1128.125" font-size="15" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">driver</text>
+<rect x="110" y="50" width="1530" height="1116" fill="none" stroke="black" stroke-width="2.5"/>
+<line x1="110" y1="1191" x2="1640" y2="1191" stroke="black" stroke-width="2.5"/>
+<text x="875.0" y="1218" font-size="20" font-family="DejaVu Sans" text-anchor="middle">1530λ</text>
+<line x1="1665" y1="50" x2="1665" y2="1166" stroke="black" stroke-width="2.5"/>
+<text x="1675" y="608.0" font-size="20" font-family="DejaVu Sans" dominant-baseline="central">1116λ</text>
+</svg>

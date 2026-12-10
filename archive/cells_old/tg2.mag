@@ -1,0 +1,120 @@
+magic
+tech scmos
+timestamp 1796706600
+<< checkpaint >>
+rect -73 -72 133 163
+<< nwell >>
+rect -6 46 66 96
+<< pwell >>
+rect -6 -5 66 46
+<< ntransistor >>
+rect 20 11 22 15
+rect 30 11 32 15
+<< ptransistor >>
+rect 20 76 22 82
+rect 30 76 32 82
+<< ndiffusion >>
+rect 13 11 14 15
+rect 18 11 20 15
+rect 22 11 24 15
+rect 28 11 30 15
+rect 32 11 34 15
+rect 38 11 39 15
+<< pdiffusion >>
+rect 13 80 20 82
+rect 13 76 14 80
+rect 18 76 20 80
+rect 22 80 30 82
+rect 22 76 24 80
+rect 28 76 30 80
+rect 32 80 39 82
+rect 32 76 34 80
+rect 38 76 39 80
+<< ndcontact >>
+rect 14 11 18 15
+rect 24 11 28 15
+rect 34 11 38 15
+<< pdcontact >>
+rect 14 76 18 80
+rect 24 76 28 80
+rect 34 76 38 80
+<< psubstratepcontact >>
+rect 3 2 7 6
+rect 28 2 32 6
+rect 53 2 57 6
+<< nsubstratencontact >>
+rect 3 87 7 91
+rect 28 87 32 91
+rect 53 87 57 91
+<< polysilicon >>
+rect 0 8 2 85
+rect 10 8 12 85
+rect 20 82 22 85
+rect 30 82 32 85
+rect 20 43 22 76
+rect 16 42 22 43
+rect 16 38 17 42
+rect 21 38 22 42
+rect 16 37 22 38
+rect 20 15 22 37
+rect 30 34 32 76
+rect 30 33 36 34
+rect 30 29 31 33
+rect 35 29 36 33
+rect 30 28 36 29
+rect 30 15 32 28
+rect 20 8 22 11
+rect 30 8 32 11
+rect 40 8 42 85
+rect 50 8 52 85
+<< polycontact >>
+rect 17 38 21 42
+rect 31 29 35 33
+<< metal1 >>
+rect 0 91 60 93
+rect 0 87 3 91
+rect 7 87 28 91
+rect 32 87 53 91
+rect 57 87 60 91
+rect 0 85 60 87
+rect 3 15 7 60
+rect 14 56 18 76
+rect 24 29 28 76
+rect 34 65 38 76
+rect 24 15 28 24
+rect 43 15 47 51
+rect 3 11 14 15
+rect 38 11 47 15
+rect 0 6 60 8
+rect 0 2 3 6
+rect 7 2 28 6
+rect 32 2 53 6
+rect 57 2 60 6
+rect 0 0 60 2
+<< m2contact >>
+rect 3 60 8 65
+rect 14 51 19 56
+rect 16 42 21 47
+rect 33 60 38 65
+rect 43 51 48 56
+rect 31 33 36 38
+rect 23 24 28 29
+<< metal2 >>
+rect 3 65 8 93
+rect 8 60 33 65
+rect 43 56 48 93
+rect 19 51 43 56
+rect 0 42 16 47
+rect 21 42 60 47
+rect 0 33 31 38
+rect 36 33 60 38
+rect 23 0 28 24
+<< labels >>
+rlabel metal2 25 1 25 1 0 Y
+rlabel metal2 1 35 1 35 0 S
+rlabel metal2 1 44 1 44 0 Sbar
+rlabel metal2 5 92 5 92 0 D0
+rlabel metal2 45 92 45 92 0 D1
+rlabel metal1 1 4 1 4 0 GND
+rlabel metal1 1 89 1 89 0 Vdd
+<< end >>

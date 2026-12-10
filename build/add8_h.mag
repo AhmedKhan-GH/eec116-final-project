@@ -1,0 +1,36 @@
+magic
+tech scmos
+timestamp 0
+use fa b0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 170 186
+use fa b1
+timestamp 0
+transform 1 0 170 0 1 0
+box 170 0 340 186
+use fa b2
+timestamp 0
+transform 1 0 340 0 1 0
+box 340 0 510 186
+use fa b3
+timestamp 0
+transform 1 0 510 0 1 0
+box 510 0 680 186
+use fa b4
+timestamp 0
+transform 1 0 680 0 1 0
+box 680 0 850 186
+use fa b5
+timestamp 0
+transform 1 0 850 0 1 0
+box 850 0 1020 186
+use fa b6
+timestamp 0
+transform 1 0 1020 0 1 0
+box 1020 0 1190 186
+use fa b7
+timestamp 0
+transform 1 0 1190 0 1 0
+box 1190 0 1360 186
+<< end >>

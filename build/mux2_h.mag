@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use inv i0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 30 93
+use tg2 t0
+timestamp 0
+transform 1 0 30 0 1 0
+box 30 0 90 93
+<< end >>

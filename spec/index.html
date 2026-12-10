@@ -1,0 +1,865 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+
+<HTML>
+<HEAD>
+<TITLE>EEC 116 - Final Project</TITLE>
+<META name="description" content="This is a web page.">
+</HEAD>
+
+<BODY>
+
+<center>
+<h2>EEC 116 - Final Project</h2>
+</center>
+
+<!-- 
+<center>
+<font color="red">Preliminary version</font> 
+<br>
+</center>
+-->
+
+
+<!-- ======================= -->
+<a name="foo"><!-- target for hwk6 -->
+
+
+<!-- ======================= -->
+<p>
+This project consists of the design and layout of a chip which 
+processes a string of 8-bit unsigned binary numbers and outputs:
+1)&nbsp;the accumulated sum,
+2)&nbsp;the maximum value, and
+3)&nbsp;a single bit signal that indicates when the input is zero.
+</p>
+
+<p>All work must be done individually. </p>
+
+<center>
+<img src="fig.project.png" width="70%"> <br>
+Figure 1. Top-level block diagram
+</center>
+
+<ul>
+
+<li> The design has the following chip I/O signal pads:
+<ul>
+<li> <p>
+  input <tt>clk</tt> &nbsp; (clock signal)
+  </p>
+
+<li> <p>
+  input <tt>clear</tt> &nbsp; (active high)
+  </p>
+
+<li> <p>
+  input <tt>in = {in7, in6, in5, in4, in3, in2, in1, in0}</tt> &nbsp; (8 bits)
+  </p>
+
+  <p>
+     Values of <tt>in</tt>
+     are unsigned integers ranging from
+     <tt>00000000</tt>
+     (zero) to
+     <tt>11111111</tt> (255 base10).
+  </p>
+
+<li> <p>
+  output <tt>max = {max7, max6,..., max2, max1, max0}</tt> &nbsp; 
+  (8 bits)
+  </p>
+
+  <p>
+  The value of <tt>max</tt> has the same range as the input <tt>in</tt>.
+  </p>
+
+<li> <p>
+  output <tt>acc = {acc7, acc6,..., acc2, acc1, acc0}</tt> &nbsp; 
+  (8 bits)
+  </p>
+
+  <p>
+  The value of <tt>acc</tt> has the same range as the input <tt>in</tt> and
+  <font color="green">
+  so the sum of all inputs after the <tt>clear</tt> signal is asserted must
+  be less than 255 for the output to be valid.
+  </font>
+  </p>
+
+<li> <p>
+  output <tt>zero</tt> &nbsp; (active high)
+  </p>
+</ul>
+
+<li> <p>Finding the larger of two numbers</p>
+
+<ul>
+
+<li> <p> 
+  The maximum of two numbers is easily found by subtracting
+  using the following method. For example <tt>x</tt> &ndash; <tt>y</tt>:
+  <pre>
+  x      0000 0110   (+6, spaces added for readability only)
+  y    - 0000 0001   (+1, spaces added for readability only)
+      ------------
+         <font color="red">0</font>0000 0000 0101   (+5 difference)
+
+  x      0000 0011   (+3, spaces added for readability only)
+  y    - 0000 0100   (+4, spaces added for readability only)
+      ------------
+         <font color="red">1</font>1111 1111 1111   (-1 difference)</pre>
+  In this example, if the difference is positive, x is larger, if the
+  difference is negative, y is larger. If zero, obviously either x or y can
+  be chosen as the larger value.
+  </p>
+
+  <p>
+  A 2's complement number is positive or zero if the MSB (red font above)
+  is zero. It is negative if the MSB is one.
+  </p>
+
+<li> 
+  <p>
+  Calculate <tt>x &ndash; y</tt> &nbsp; by calculating &nbsp; 
+  <tt>x + (&ndash;y)</tt> &nbsp; which is found by connecting <tt>x</tt> to one
+  input of the adder, and the inverted bits of <tt>y</tt> to the other adder
+  input, and connecting 1 = Vdd to the carry_in of the LSB of the adder.
+  (Recall that numbers are multiplied by <tt>-1</tt> in 2's complement by
+  "flipping the bits and adding one".)
+  </p>
+  </li>
+
+<li> <p> 
+  Before subtracting the 8-bit unsigned numbers, it is necessary to first 
+  convert them into 9-bit 2's complement values that can be subtracted.
+  This is done by appending a zero in the 9th-bit MSB position (see red
+  zero below in the second line).
+  <font color="green">
+  The input into the subtractor that is to be subtracted should have all
+  of its bits inverted, including the new leading zero, so it will have the
+  form of the third line below.
+  </font>
+  <pre>
+   xxxx xxxx   (8-bit unsigned value)
+  <font color="red">0</font>xxxx xxxx   (9-bit signed 2's complement value) 
+  <font color="red">1</font>bbbb bbbb   (9-bit signed 2's complement times <tt>-1</tt> where <tt>b = x_inverted</tt>) </pre>
+  </pre>
+  </p>
+
+<li> <p> 
+  Although the <tt>max</tt> signal can be 8 or 9 bits, recall its
+  MSB bit is always zero, so to save circuits, make all muxes and 
+  <tt>max</tt> signals 8 bits wide.
+  </p>
+  </li>
+
+</ul>
+
+<li> <p> 
+  Build the subtractor(adder) using a 9-bit ripple-carry adder for the
+  two 9-bit 2's complement inputs.
+  </p>
+
+<li> <p>8-input NOR gate.
+  Build the 8-input NOR function with 
+  <font color="green">
+  at least
+  </font>
+  two levels of gates since a single
+  gate would be slow and could have noise margin issues. A good choice
+  would be to build the first stage from several NOR gates and the second
+  stage from a single NAND gate, 
+  <font color="green">
+  followed by an inverter somewhere along the path.
+  </font>
+  You choose the exact design.
+  </p>
+
+
+</ul>
+
+
+<!-- ======================= -->
+<h3>Core (core.mag)</h3>
+<ul>
+
+The entire logic of the chip is located inside the magic cell core.mag which 
+is located in the middle of chip.mag as shown below.
+
+
+<!-- ----- -->
+<h4>Clock tree</h4>
+
+  Connect the clock inputs of all flip-flop groups together in a single
+  m5 and m6 network except for minimum-length runs necessary to cross
+  other m5 and/or m6 structures.  Connecting a few FFs in an area with
+  a lower level of metal
+  is ok.  Use wires at least 8&nbsp;&lambda; wide for sections which
+  drive many clock loads.  
+  <p>
+  
+  Design a clock driver chain of inverters which is located in one location 
+  (not spread around the chip) beginning with a
+  12&nbsp;&lambda;/6&nbsp;&lambda; inverter (driven by the clock input
+  pad) and which drives the clock wire network without an inversion
+  from the clock signal, and which has fanouts of internal buffers no
+  larger than 6.  Estimate wire capacitances of the network using these
+  <a href="../../docs/capacitance.html">wire capacitances</a>, Assume a
+  12&nbsp;&lambda;/6&nbsp;&lambda; inverter has an input gate cap of 7&nbsp;fF.
+  <p>
+
+  Place the entire clock distribution tree (wires) inside core.mag 
+  <p>
+
+  Place the clock driver inside core.mag
+  <p/>
+
+</ul>
+
+
+<!-- ======================= -->
+<h3>Chip (chip.mag)</h3>
+<ul>
+  <p> The example simplified diagram below shows the hierarchy of the core,
+  clock driver, power rings, and I/O pads.
+  <center><img src="fig.chip.gif"/></center>
+  <p/>
+
+  <p> Attach a label to each input signal and output signal using exactly
+  the same signal name used in core.mag.
+  It is probably not worth the effort to simulate chip.mag and instead better
+  to simulate top.mag. In case you choose to simulate chip.mag, short 
+  <i>VddCore</i> and 
+  <i>VddIo</i> together and also
+  <i>GNDCore</i> and
+  <i>GNDIo</i> together and label them 
+  <i>Vdd</i> and
+  <i>GND</i> respectively.
+  </p>
+
+<!-- ----- -->
+<h4>Chip pads</h4>
+
+  Design and layout the following pads:
+  <ol>
+      <li> <p>Power and Ground
+      
+      <p>a) Core power/ground: three <i>VddCore</i> and three
+      <i>GndCore</i> pads for internal circuit power
+
+      <p>b) I/O power/ground: include one <i>VddIo</i> and one <i>GndIo</i>
+      for every four chip output pads, and one of each for every six
+      chip input pads.
+      The chip's input and output buffers are powered with <i>VddIo</i> and 
+      <i>GndIo</i>.
+
+      <li> <p>Input into chip: include at least two inverters (buffers) in 
+      each cell
+
+      <li> <p>Output out of chip: include sufficient buffering to drive
+      the output pad with a fanout no larger than 8 at any point in the
+      inverter chain.  The NMOS and PMOS of the final inverter must be
+      separated by at least 100&nbsp;&lambda;, and must be almost entirely
+      surrounded by appropriate-type guard rings.
+      <p>
+
+      Assume pad and load capacitance is 9 pF.  
+      <!-- This is approximately equivalent to the input capacitance of 2000
+      near-minimum-sized inverters (10 &lambda; PMOS, 5 &lambda; NMOS).
+      -->
+      Copy the cell <a href="../../lib/ninepF.mag">ninepF.mag</a> to your
+      directory and attach it to every output pad in a top level test cell
+      (called top.mag), not in the same cell as your chip.  It's large,
+      but will make irsim timing simulations much more accurate. </li>
+  </ol>
+
+  <p>
+  Pad requirements:
+  </p>
+
+  <ul>
+
+  <li><p>
+  place the pads in a single ring around the periphery of the chip
+  </p></li>
+
+  <li><p>
+  56 &micro;m &times; 56 &micro;m pad composed of all 6 metal layers
+  </p></li>
+
+  <li><p>
+  46 &micro;m &times; 46 &micro;m bonding area (<tt>paint glass</tt> in magic)
+  </p></li>
+  
+  <li><p>
+  70 &micro;m pitch (center-to-center distance)
+  </p></li>
+
+  <li><p>
+  consist of a stack of all metal layers
+  </p></li>
+
+  <li><p>
+  have all inter-layer vias on the periphery of the pad, not under
+  the passivation opening
+  </p></li>
+
+  <li><p>
+  have no circuits under the pad
+  </p></li>
+
+  <li><p>
+  place I/O pad circuits in a reasonably small space 30&nbsp;&micro;m
+  from the pad and 10&nbsp;&micro;m from the nearest power ring
+  </p></li>
+
+  </ul>
+
+
+<!-- ----- -->
+<h4>Power rings and power grid</h4>
+
+  Use m5 and m6 for all rings, grids, and main power connections
+  except for minimum-length runs necessary to cross other m5 or m6 structures.
+  <p>
+
+  Power rings.  Design four power rings as part of each pad cell: 
+  <i>VddIo</i>,
+  <i>GndIo</i>,
+  <i>VddCore</i>, and
+  <i>GndCore</i>.
+  Each ring must be 30 &micro;m wide and made of at least four levels of metal.
+  Place the rings as close to the periphery of the chip as reasonable to 
+  maximize the internal circuit area.
+  <p/>
+
+  Power grid.  Route wide <i>VddCore</i> and <i>GndCore</i> wires
+  (major ones at least 10 &micro;m wide) across the entire chip connecting to
+  the appropriate power ring on opposite sides and to your active circuits in
+  the middle.  You are required to build the power grid only in the regions
+  that supply your circuits.
+  <p/>
+
+
+</ul>
+
+
+<!-- ======================= -->
+<a name="top.mag">
+<h3>Top-level test environment (top.mag)</h3>
+<ul>
+  <p> The example diagram below shows the hierarchy of the chip and the test
+  environment in top.mag <center><img src="fig.top.png"/></center>
+  </p>
+
+  <p> Attach a large piece of top-level metal to each input and output pad
+  of your chip. Short 
+  <i>VddCore</i> and 
+  <i>VddIo</i> together and also
+  <i>GNDCore</i> and
+  <i>GNDIo</i> together using top-level metal.
+  Attach a label to each piece of metal using exactly the same
+  signal name used in chip.mag.
+  </p>
+  
+  <p>
+  Attach a <a href="../../lib/ninepF.mag">ninepF.mag</a> load to each
+  chip output.
+  </p>
+</ul>
+
+
+<!-- ======================= -->
+<h3>Other requirements</h3>
+
+<ul>
+<li> <p>Follow the <a href="http://www.ece.ucdavis.edu/~bbaas/116/docs/drcrules.special.html">Special 
+     Nanometer-scale rules for EEC 116</a> for all layout including pad 
+     circuits. </p></li>
+<li> <p>Use only static circuits except where explicitly permitted or
+     required.  Transmission-gate logic may be used for only the
+     following circuits: XOR, XNOR, 
+     <!-- 
+     -->
+     full adders, 
+     muxes.
+     If you use transmission-gate logic, be careful for possible issues
+     mentioned in class when signals and their inverted versions change at
+     different times and can cause simulations to go "X" if inverters are not
+     placed to prevent signals fighting.
+     </p></li>
+
+<!--
+<li> <p>
+     Full adders must be built by either: 1)&nbsp;NANDs, NORs, XORs, XNORs,
+     INVs; or 2)&nbsp;with one or more complex static gates using the method
+     used in lecture. In both cases, show all of your work. 
+     Use your full adder and ripple-carry adder design from Hwk 5.
+     </p></li>
+     -->
+
+<!--
+<li> <p>Adders must be built with a simple ripple-carry adder structure made 
+     up of a chain of full adders.</p></li>
+     -->
+<li> <p>
+     Flip-flops. &nbsp;
+     All flip-flops must be clocked on positive clock edges.
+     Use the "safest" flip-flop design from the handout. 
+     Include two inverters as clock buffers inside each flip-flop cell as 
+     explained in lecture (omitting them risks running into serious
+     simulation problems).
+     </p>
+<!--
+     If needed, build resettable flip flops with synchronous resets by
+     placing an AND gate at each flip flop input with an inverted version of
+     <i>reset</i> on one of the AND inputs (or a similar logically-equivalent
+     method).
+-->
+<!--
+     <p>Build enable-able flip-flops by adding a 2:1 mux to the D input of a
+     D FF with one of the mux's inputs connected to the overall FF's D input,
+     and the other mux's inputs connected to the Q output.
+     <center>
+     <img src="enable-able.FF.png">
+     </center>
+     </p>
+-->
+
+     </li>
+
+<!-- WHY SAY THIS? IT IS IN THE FIGURE.
+<li> <p>All input signals are registered as soon as they enter core.mag
+     </p></li>
+<li> <p>All output signals are registered immediately before they exit core.mag
+     </p></li>
+     -->
+
+<li> <p>All transistors must be minimum length unless specified 
+     otherwise.</p></li>
+<li> <p>Make all <i>Vdd</i> and <i>Gnd</i> wires (e.g. the main power wires 
+     in cells) at least 8&nbsp;&lambda; wide.</p></li>
+<li> <p>Internal signals may be inverted or not inverted from what is shown in
+     the main diagram, however the operation and internal logic must be as 
+     described.</p></li>
+<li> <p>Do not optimize circuits (dynamic, ratioed, etc.), 
+     architectures (pipelining, iterative datapaths, faster arithmetic 
+     algorithms, etc.), or other aspects beyond VLSI design techniques.</p></li>
+
+</ul>
+
+
+<!-- ======================= -->
+<h3>Functional testing</h3>
+  <ul><!-- for indenting -->
+
+  <p> These irsim test cmd files will be used during your checkoff and 
+    should be very helpful for your testing.
+    Fresh original copies of 
+    <tt>1clk.cmd</tt> and <tt>tbtest.cmd</tt> will be copied into your test 
+    folder during the final checkoff.
+    You will likely find it helpful to add tests when tracking down bugs.
+    </p>
+
+  <ul>
+
+  <li> <p> <a href="1clk.cmd"><tt>1clk.cmd</tt></a>
+    </p>
+
+  <li> <p> <a href="mysetup.cmd"><tt>mysetup.cmd</tt></a>
+    sets the stepsize (clock frequency) and analyzer signals.
+    &nbsp; (version 1.0, 2026/12/05)
+    </p>
+
+  <li> <p> <a href="tbtest.cmd"><tt>tbtest.cmd</tt></a>
+    &nbsp; (version 1.2, 2026/12/05 16:55)
+    </p>
+
+  </ul>
+
+  <p> While the final tests will be performed in only the top.mag test
+  environment (see above), it is a good idea to use the same I/O labels for
+  both core.mag and top.mag (and chip.mag if you choose/need to run tests
+  at that level also) so identical or almost-identical cmd files tests may
+  be used for all testing scenarios.
+  </p>
+
+
+  <!--
+  THIS IS NECESSARY ONLY IF THE CRITICAL PATH IS FROM AN INPUT PAD, right?.
+  HOPEFULLY THIS IS NOT THE CASE - INPUT DATA SHOULD BE REGISTERED IMMEDIATELY
+  AFTER ENTERING THE CHIP.
+  However, for maximum clock rate testing, change inputs on the
+  <b>rising</b> edge of <i>clock</i> (let me know if you run into any
+  unusual problems).
+  SOUNDS LIKE A MODERATE TRICKY PAIN THAT COULD BE SOLVED WITH A NEW 1clk.cmd 
+  <p/>
+  -->
+
+
+  </ul><!-- for indenting -->
+
+
+
+
+<!-- ======================= -->
+<h3>Measuring the maximum clock rate (minimum clock period or longest
+    logic path delay)</h3>
+<ul>
+
+   Measure the maximum clock rate of your chip design inside the top.mag
+   test environment (see above) with the approriate test(s) by:
+   <ol>
+   <li> <p>Simulate your chip with correct outputs using a very long stepsize 
+        (for example, "stepsize 100")
+   <li> Repeat the simulation with varying stepsizes using the following
+        algorithm:
+        <ul>
+        <li> If the test runs <b>without</b> a "pending events" message, use
+           a stepsize half way between the current value and the value for
+           the last failing (with pending events) run.
+        <li> If the test runs <b>with</b> a "pending events" message, use
+           a stepsize half way between the current value and the value for
+           the last successful (no pending events) run.
+        </ul>
+   <li> <p>Iterate until the difference in stepsize between simulations with 
+      and without "pending events" messages is 0.01 (nsec).
+   </ol>
+   The <i>minimum stepsize without pending events</i> is the same as the true
+   <i>minimum cycle time</i>.
+   The irsim clock cycle time is twice the stepsize (one stepsize is while 
+   clock is high, one while it is low).
+   <pre>
+                  _____       _____
+   clock    _____|     |_____|
+   during
+   test          |     |     |
+              --&gt;|     |     |&lt;-- irsim simulation cycle time
+              --&gt;|     |&lt;-- stepsize (minimum cycle time when no pending events)
+                  __    __    __
+   clock    _____|  |__|  |__|  |__
+   at max
+   frequency
+   </pre>
+
+   For example, if the shortest stepsize without pending events is
+   0.9&nbsp;ns, the irsim simulation has a clock cycle time of 1.8&nbsp;ns
+   (560&nbsp;MHz).
+   However the circuit can run at a maximum frequency of 1/0.9&nbsp;ns =
+   1.1&nbsp;GHz.
+   <p>
+</ul>
+
+
+<!-- ======================= -->
+<h3>Points</h3>
+
+<p>
+Total: 420 points = 270 pts + 150 maximum performance pts
+</p>
+
+<!--
+Make an irsim waveform with <b>every</b> signal name shown in
+the figures above and print it out so that all data values are
+visible in decimal.  
+<p>
+-->
+<!-- (base10 not available). [Nov2010: Trevin says base10 there(?)] -->
+
+   <ul> 
+   <!--
+   a) [5+5 pts] Full adder: transistor schematic with widths, stick diagram
+      <p>
+   -->
+
+   a) [10 pts] Clock tree driver: calculations, transistor
+      schematic with widths
+      <p>
+   b) [10 pts] Output pad driver: calculations, transistor
+      schematic with widths
+      <p>
+   c) [10 pts] Floorplan drawing showing the location of each block in core.mag
+      <p>
+   d) [20 pts] Complete magic layout of core.mag demonstrated to TA and
+      all *.mag files uploaded.
+      <p>
+   e) [20 pts] Complete magic layout of chip.mag demonstrated to TA and
+      all *.mag files uploaded.
+      <p>
+   <!--
+   f) [20 pts] Write a half page (minimum) of original text not copied from
+      project assignment giving an overview of the chip.  Include
+      short descriptions of at least 5 key tradeoffs you examined
+      (floorplanning, transistor sizing, circuit,... ) and state why
+      you chose what you did.
+      <p>
+   -->
+   f) [<b>125 pts</b>] core.mag, test sequence(s) listed above.
+      Demonstrate to your TA.
+      <!-- 
+      printout of the IRSIM test sequence described above showing
+      inputs and outputs.  Values must be readable.  Use print/file menu
+      in irsim.
+      -->
+      <p>
+   g) [50 pts] top.mag, test sequence(s) listed above.
+      Demonstrate to your TA.
+      <p>
+
+   h) [25 pts&dagger;] Measured maximum clock rate of <b>top.mag</b> &nbsp;
+      Demonstrate to your TA.
+      <p>
+
+   <p>
+   i) Performance points.
+   Area, Delay (max logic delay), and A &times; D are critical parameters
+   in VLSI design.  Since we do not know ahead of time how small the
+   circuit can be, grading will necessarily be calculated proportionately and
+   relative to results of other groups in the class.  
+   <!-- These points are assigned proportionately to how each group's results
+   compare to the class overall. -->
+   For example, the group with the largest core.mag Area
+   will receive the minimum number of points for the Area category and
+   the group with the smallest Area will receive the maximum.
+   In highly unusual cases, if a group achieves a poor result but clearly
+   made an unusually-strong effort, the instructor may increase their points
+   beyond the formula's recommendation.
+   </p>
+
+   <ul> 
+   <li> <p>[25 pts &ndash; 13 pts&dagger;] lower Area (core.mag) 
+        compared to class
+   <li> <p>[25 pts &ndash; 13 pts&dagger;] lower Delay (top.mag) 
+        compared to class
+   <li> <p>[<b>100 pts &ndash; 50 pts</b>&dagger;] lower Area (core.mag) 
+     &times; Delay (top.mag) compared to class
+   </ul> 
+
+   <p>&dagger; No (h)&nbsp;Max clock rate or (i)&nbsp;Performance points are possible for designs 
+     that:</p>
+   <ol>
+   <li> are not fully functional,<p>
+   <li> extract with any errors or warnings,
+   <!-- (except extraction warnings when extracting top.mag and chip.mag
+   from shorting <i>VddIo</i> with <i>VddCore</i> via label, and <i>GndIO</i>
+   and <i>GndCore</i> on the pads),
+   -->
+   or<p>
+   <li> contain incomplete uploads to canvas.<p>
+   </ol>
+
+   </ul> 
+
+
+<!-- ======================= -->
+<h3>Submitting your work and meeting with your TA</h3>
+   <ol>
+   <li> <p>Canvas submission:
+   All <tt>*.mag</tt> files and NO *.ext, *.sim, or *.cmd files (except
+   <tt>mysetup.cmd</tt> with your shortest achievable stepsize), must be
+   uploaded in a single .zip file by the posted deadline.</p>
+
+   <p>If you care about your grade, perform a "practice run" on your .zip file
+   in an empty directory after creating it, using fresh copies of tbtest.cmd
+   and 1clk.cmd, to make sure your layout is complete and all simulations
+   work at your minimum stepsize during your checkoff meeting.
+   </p>
+
+   <!-- ================= -->
+   <li> <p>Paper submission:
+   Fill out and submit 
+   1)&nbsp;this <a href="summary.sheet1.html">Key Results Summary Sheet</a>,
+   <!--
+   2)&nbsp;this <a href="summary.sheet2.html">Contribution Summary Sheet</a>,
+   -->
+   and
+   2)&nbsp;other requested printed material, 
+   <!-- and place all the hwk box by the posted deadline. -->
+   to your TA during your checkoff meeting.
+   </p>
+
+   <!-- ================= -->
+   <li><p> Shortly after the posted deadline, 
+   all .zip files will be downloaded from canvas (late submissions will not be tested). 
+   </p>
+
+   <!-- ================= -->
+   <li> <p>Checkoff meeting:
+   Meet with your TA at your reserved time.
+   The following steps will be followed for each student during
+   the checkoff.
+   </p>
+
+   <ol>
+
+   <li><p> <tt>mkdir student_name</tt> </p>
+
+   <li><p> <tt>mv download.zip student_name/</tt> </p>
+
+   <li><p> <tt>cd student_name/</tt> </p>
+
+   <li><p> <tt>unzip download.zip</tt> </p>
+
+   <li><p> <tt>rm *.ext *.sim tbtest.cmd 1clk.cmd</tt> </p>
+
+   <li><p> <tt>less mysetup.cmd</tt> &nbsp; (give it a quick look) </p>
+
+   <li><p> <tt>cp ../tbtest.cmd ../1clk.cmd ./</tt> </p>
+
+   <li><p> <tt>magic116 top.mag</tt> &nbsp; (layout examined, extracted) </p>
+
+   <li><p> <tt>ext2sim116 top</tt></p>
+
+   <li><p> <tt>irsim116 top.sim</tt> <br>
+     <tt>@ tbtest.cmd</tt>
+     </p>
+
+   </ol>
+
+   <p> 
+   Be logged into a workstation in case there are any very simple issues
+   that might come up however there is no time for debugging.
+   </p>
+   </ol>
+
+<!-- ======================= -->
+<h3>Miscellaneous</h3>
+   <ul> 
+
+   <li> <p>The most important recommendation is to <i>focus entirely on 
+        getting your design functional before doing any optimizations</i>.
+        A very large proportion of the points can be earned only with a fully
+        working design. The reason for this is because it is possible to
+        get many things working while stil having many serious bugs, and
+        the only way to know the measurements are reliable is if the layout
+        simulates correctly.
+        </p>
+
+   <li> <p>The second most important recommendation is to <i>believe that 
+      achieving a working design takes more (perhaps much more) time 
+      than you expect.</i>
+      Based on past experience, students that do not finish their project
+      typically a)&nbsp;start a few days before the deadline, or b)&nbsp;
+      spend too much time optimizing small blocks and underestimate the
+      time required to connect blocks, complete chip-level structures,
+      and <b>debug</b> their design.
+      </p>
+
+   <li> <p>The project definitely is do-able in the given time especially considering 
+      you should already have several working key components such as
+      flip-flops and others.  There are many ways to
+      design the project correctly and an infinite number of ways to design
+      the project incorrectly and while we have gone over all necessary
+      background material during the quarter, it will certainly require some
+      hard thought and very careful design and debugging effort to create
+      a correct design. I strongly encourage you to read and apply posted
+      Tips here and elsewhere.
+      </p>
+
+   <li> <p><a href="../../docs/magic.tips.html">Magic Tips</a> </p></li>
+
+   <li> <p><a href="../../docs/irsim.tips.html">Irsim Tips</a> </p></li>
+
+   <li> <p><a href="../../docs/tips.debug.tool.errors.html">Tips for Debugging Magic and Irsim Errors</a> </p>
+
+   <li> <p><a href="../../docs/tips.debug.circuits.html">Tips for Debugging and Speeding Up Circuits using Magic and IRSIM</a> </p>
+
+   <li> <p><a href="../../docs/tips.finishing.quickly.html">Tips for finishing your work quickly</a> </p>
+
+   <li> <p>Reference matlab files
+   <ul>
+      <li> <p><a href="ref.digital.filter.matlab/testgen.m">testgen.m</a> may be useful
+        </p>
+      <li> <p><a href="ref.digital.filter.matlab/test.cmd.example">test.cmd.example</a> example
+           output file
+        </p>
+   </ul>
+
+   <!--
+   <li> <p>What if my partner does not do his/her part?
+        1) No matter what, do an excellent job on your part, 2) kindly tell
+        your partner what you have finished and how much time you are spending
+        (to encourage them to step up), and 3) if your partner still does
+        not do their part, do excellent work on your part, make a clear
+        line between your work and theirs, include a short description in
+        your report saying what each of you did, and I will see if there is
+        anything I can do (but ONLY in the most unbalanced cases).
+        </p>
+    -->
+
+   <!--
+   <li> <font color="#777777">
+        <p>Additional tasks for the group of 3
+        <ul> 
+        <li> <p>Place 2&times; the number of power pads for 
+             <i>VddIo</i>,
+             <i>GndIo</i>,
+             <i>VddCore</i>, and
+             <i>GndCore</i>.
+             </p>
+
+        <li> <p>Design and place corner pads but do not count these as some of
+             the required pads.
+             </p>
+        <li> <p>Design and place 11 arrays of bypass capacitors (using the same 
+             basic capacitor cell): 1 small array inside core.mag; 5 
+             medium arrays (at least 50 cells each), and 5 large arrays 
+             (at least 100 cells each) outside core.mag .
+             </p>
+        <li> <p>For point calculations, Area will be increased by 5%.
+             </p>
+        <li> <p>For point calculations, Delay will be increased by 5%.
+             </p>
+        <li> <p>Write a 2 page (minimum) description rather than 0.5 page.
+             </p>
+        </ul> 
+        </font>
+   -->
+
+   </ul> 
+
+
+<!-- ================================================= -->
+<br>
+<hr>
+<a href="http://www.ece.ucdavis.edu/~bbaas/116/">EEC 116</a>
+ | <a href="http://www.ece.ucdavis.edu/~bbaas/">B. Baas</a>
+ | <a href="http://www.ece.ucdavis.edu/">ECE Dept.</a>
+ | <a href="http://www.ucdavis.edu/">UC Davis</a>
+<br>
+
+
+
+<pre>
+2026/11/24  Posted
+2026/11/26  Added comment about the valid range of output acc.
+2026/11/27  Added clarifications to subtraction description.
+</pre>
+<br>
+
+   <!--
+   [100 pts] In-class presentation. 
+   Each student must give a two minute in-class presentation including
+   a very brief overview of the part of the project you worked on and
+   one or two slides on a cell or circuit block (such as your full adder cell,
+   16-bit adder, flip-flop, mux, or floorplanning scheme, etc.)
+   and/or an interesting tradeoff you made.
+   Each group must show a slide of the floorplan of their entire circuit block
+   (core.mag).
+   <p>
+   
+   Email 2 or 3 
+   color postscript (postscript or eps preferred as they
+   are generally more detailed) 
+   or jpeg or pdf (other formats will not be available for your 
+   presentation) magic layout pictures to me by <b>noon, March x</b> using
+   <a href="../docs/magic.plots.html">these instructions</a>.
+   Name the images with your last name followed by a sequence number.
+   For example, "smith1.ps" and "smith2.ps".
+   <p>
+   -->
+
+
+</BODY>
+</HTML>
+

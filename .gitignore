@@ -1,0 +1,9 @@
+*.ext
+*.sim
+*.log
+__pycache__/
+report/web/
+submit/checkoff_runs/
+*.aux
+*.out
+*.toc

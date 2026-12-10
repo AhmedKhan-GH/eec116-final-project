@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2974" height="2196" viewBox="0 0 35682 26346">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="10436" y="1100" width="16210" height="16210" fill="#f4f4f4" stroke="black" stroke-width="20"/>
+<rect x="13873" y="15610" width="778" height="1700" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="14262.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 14262.0 16310.0)">VddIo</text>
+<rect x="14651" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="15040.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15040.0 16310.0)">acc0</text>
+<rect x="15429" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="15818.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15818.0 16310.0)">acc1</text>
+<rect x="16207" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="16596.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 16596.0 16310.0)">acc2</text>
+<rect x="16985" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="17374.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 17374.0 16310.0)">acc3</text>
+<rect x="17763" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="18152.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18152.0 16310.0)">acc4</text>
+<rect x="18541" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="18930.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18930.0 16310.0)">acc5</text>
+<rect x="19319" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="19708.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 19708.0 16310.0)">acc6</text>
+<rect x="20097" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="20486.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20486.0 16310.0)">acc7</text>
+<rect x="20875" y="15610" width="778" height="1700" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="21264.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 21264.0 16310.0)">zero</text>
+<rect x="21653" y="15610" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="22042.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 22042.0 16310.0)">clk</text>
+<rect x="22431" y="15610" width="778" height="1700" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="22820.0" y="16310.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 22820.0 16310.0)">GndIo</text>
+<rect x="13873" y="1100" width="778" height="1700" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="14262.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 14262.0 2100.0)">GndIo</text>
+<rect x="14651" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="15040.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15040.0 2100.0)">in0</text>
+<rect x="15429" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="15818.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15818.0 2100.0)">in1</text>
+<rect x="16207" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="16596.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 16596.0 2100.0)">in2</text>
+<rect x="16985" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="17374.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 17374.0 2100.0)">in3</text>
+<rect x="17763" y="1100" width="778" height="1700" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="18152.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18152.0 2100.0)">VddIo</text>
+<rect x="18541" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="18930.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18930.0 2100.0)">in4</text>
+<rect x="19319" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="19708.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 19708.0 2100.0)">in5</text>
+<rect x="20097" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="20486.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20486.0 2100.0)">in6</text>
+<rect x="20875" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="21264.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 21264.0 2100.0)">in7</text>
+<rect x="21653" y="1100" width="778" height="1700" fill="#aae196" stroke="black" stroke-width="8"/>
+<text x="22042.0" y="2100.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 22042.0 2100.0)">clear</text>
+<rect x="22431" y="1100" width="778" height="1700" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="22820.0" y="2100.0" font-size="230" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 22820.0 2100.0)">GndCore</text>
+<rect x="10436" y="13095" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="13484.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndIo</text>
+<rect x="10436" y="12317" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="12706.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max0</text>
+<rect x="10436" y="11539" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="11928.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max1</text>
+<rect x="10436" y="10761" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="11150.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddIo</text>
+<rect x="10436" y="9983" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="10372.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max2</text>
+<rect x="10436" y="9205" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="9594.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max3</text>
+<rect x="10436" y="8427" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="8816.0" font-size="230" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddCore</text>
+<rect x="10436" y="7649" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="8038.0" font-size="230" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndCore</text>
+<rect x="10436" y="6871" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="7260.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndIo</text>
+<rect x="10436" y="6093" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="6482.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddIo</text>
+<rect x="10436" y="5315" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="5704.0" font-size="230" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddCore</text>
+<rect x="10436" y="4537" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="11436.0" y="4926.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndIo</text>
+<rect x="24946" y="13095" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="13484.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndIo</text>
+<rect x="24946" y="12317" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="12706.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max7</text>
+<rect x="24946" y="11539" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="11928.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max6</text>
+<rect x="24946" y="10761" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="11150.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddIo</text>
+<rect x="24946" y="9983" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="10372.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max5</text>
+<rect x="24946" y="9205" width="1700" height="778" fill="#96c3f0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="9594.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">max4</text>
+<rect x="24946" y="8427" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="8816.0" font-size="230" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddCore</text>
+<rect x="24946" y="7649" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="8038.0" font-size="230" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndCore</text>
+<rect x="24946" y="6871" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="7260.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddIo</text>
+<rect x="24946" y="6093" width="1700" height="778" fill="#cdcdf0" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="6482.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GndIo</text>
+<rect x="24946" y="5315" width="1700" height="778" fill="#f0aac8" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="5704.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">VddIo</text>
+<rect x="24946" y="4537" width="1700" height="778" fill="#ffffff" stroke="black" stroke-width="8"/>
+<text x="25646.0" y="4926.0" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central"></text>
+<text x="18541.0" y="9205.0" font-size="700" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">chip</text>
+<rect x="14637" y="17998" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="15035.5" y="19885.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15035.5 19885.0)">9 pF</text>
+<rect x="15415" y="22172" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="15813.5" y="24059.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15813.5 24059.0)">9 pF</text>
+<rect x="16193" y="17998" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="16591.5" y="19885.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 16591.5 19885.0)">9 pF</text>
+<rect x="16971" y="22172" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="17369.5" y="24059.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 17369.5 24059.0)">9 pF</text>
+<rect x="17749" y="17998" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="18147.5" y="19885.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18147.5 19885.0)">9 pF</text>
+<rect x="5974" y="12312" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="7861.0" y="12710.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="1800" y="11534" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="3687.0" y="11932.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="1800" y="9978" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="3687.0" y="10376.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="5974" y="9200" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="7861.0" y="9598.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="27334" y="9200" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="29221.0" y="9598.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="31508" y="9978" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="33395.0" y="10376.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="31508" y="11534" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="33395.0" y="11932.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="27334" y="12312" width="3774" height="797" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="29221.0" y="12710.5" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">9 pF</text>
+<rect x="20861" y="17998" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="21259.5" y="19885.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 21259.5 19885.0)">9 pF</text>
+<rect x="20083" y="22172" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="20481.5" y="24059.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20481.5 24059.0)">9 pF</text>
+<rect x="19305" y="17998" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="19703.5" y="19885.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 19703.5 19885.0)">9 pF</text>
+<rect x="18527" y="22172" width="797" height="3774" fill="#d8d8d8" stroke="black" stroke-width="14"/>
+<text x="18925.5" y="24059.0" font-size="360" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18925.5 24059.0)">9 pF</text>
+<rect x="14740" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="15518" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="16296" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="17074" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="18630" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="19408" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="20186" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="20964" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="21742" y="400" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="5393" width="1000" height="1400" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="6949" width="1000" height="1400" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="9294" width="1000" height="600" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="9294" width="1000" height="600" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="10072" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="5532" y="10342" width="5204" height="60" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="10402" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="10072" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="10342" width="5204" height="60" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="10402" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="11628" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="5532" y="11898" width="5204" height="60" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="11958" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="11628" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="11898" width="5204" height="60" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="11958" width="1000" height="270" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="9736" y="12406" width="1000" height="600" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="26346" y="12406" width="1000" height="600" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="14740" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="15518" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="16296" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="17074" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="17852" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="18630" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="19408" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="20186" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="20964" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="21742" y="17010" width="600" height="1000" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="15788" y="18010" width="60" height="4204" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="17344" y="18010" width="60" height="4204" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="18900" y="18010" width="60" height="4204" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<rect x="20456" y="18010" width="60" height="4204" fill="#5a7fd6" stroke="black" stroke-width="6"/>
+<text x="7186" y="6093" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">Vdd = VddIo + VddCore</text>
+<text x="7186" y="7649" font-size="300" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle" dominant-baseline="central">GND = GndIo + GndCore</text>
+</svg>

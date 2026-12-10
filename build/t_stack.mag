@@ -1,0 +1,20 @@
+magic
+tech scmos
+timestamp 1796726920
+<< checkpaint >>
+rect -73 -70 243 256
+<< m3contact >>
+rect 3 117 8 122
+<< metal3 >>
+rect 3 131 8 132
+rect 7 127 8 131
+rect 3 122 8 127
+<< m4contact >>
+rect 3 127 7 131
+<< metal4 >>
+rect 7 127 40 131
+use dff  d0
+timestamp 1796716983
+transform 1 0 0 0 1 0
+box -6 -3 176 189
+<< end >>

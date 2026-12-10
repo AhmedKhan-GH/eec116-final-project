@@ -1,0 +1,628 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\title{EEC 116 Final Project}
+\author{Ahmed Khan}
+\date{\today}
+
+\usepackage{xcolor}
+\newcommand{\placeholder}[1]{%
+\begin{center}\fcolorbox{red}{red!5}{\parbox{0.6\textwidth}{\centering\vspace{1.6cm}
+{\color{red}\textbf{PLACEHOLDER}}\\[4pt]#1\vspace{1.6cm}}}\end{center}}
+\newcommand{\smallph}[1]{%
+\fcolorbox{red}{red!5}{\parbox{0.88\linewidth}{\centering\vspace{0.6cm}
+{\color{red}\textbf{PLACEHOLDER}}\\[4pt]\small #1\vspace{0.6cm}}}}
+\newcommand{\checks}[3]{%
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+DRC (magic, SCN6M\_DEEP) & Special nanometer rules & irsim\\
+\midrule
+#1 & #2 & #3\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+%======================================================================
+\section{Specification}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{fig/fig.project.png}
+  \caption{Top-level block diagram.}
+\end{figure}
+\begin{align*}
+\texttt{acc\_c}  &= (\texttt{acc} + \texttt{in\_r}) \cdot \texttt{clear\_r\_b}\\
+\texttt{max\_c}  &= \mathrm{MUX}\big(D_8;\ 1{:}\ \texttt{in\_r},\ 0{:}\ \texttt{max}\big)\cdot \texttt{clear\_r\_b}\\
+D_8 &= \mathrm{sign}\big(\{0,\texttt{max}\} + \{1,\overline{\texttt{in\_r}}\} + 1\big)\\
+\texttt{zero\_c} &= \mathrm{NOR8}(\texttt{in\_r})
+\end{align*}
+
+%======================================================================
+\section{Cell template and sizing}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Process & TSMC 0.18\,$\mu$m, 6 metals, SCMOS\_DEEP (\texttt{SCN6M\_DEEP.09.tech27})\\
+$\lambda$ & $0.09\,\mu$m\\
+Row height & $93\lambda = 8.37\,\mu$m\\
+GND / Vdd rails & metal1, $8\lambda$ wide, $y = 0$--$8$ and $85$--$93$, full width\\
+NMOS / PMOS & $W_n = 4\lambda$, $W_p = 6\lambda$, $L = 2\lambda$\\
+Poly & vertical, $2\lambda$, $10\lambda$ pitch, dummy poly at both cell edges\\
+Signal tracks & 5 horizontal metal2 tracks\\
+Well taps & under each rail\\
+Stacking & second row flipped, sharing a rail\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.075cm,y=0.075cm,font=\scriptsize]
+  \fill[yellow!10] (-6,46) rectangle (56,96); \draw[gray,dashed] (-6,46) rectangle (56,96);
+  \fill[blue!4] (-6,-5) rectangle (56,46);    \draw[gray,dashed] (-6,-5) rectangle (56,46);
+  \node[anchor=west,gray] at (57,70) {nwell};
+  \node[anchor=west,gray] at (57,22) {pwell};
+  \fill[blue!35] (0,0) rectangle (50,8);   \node at (25,4) {GND (metal1)};
+  \fill[blue!35] (0,85) rectangle (50,93); \node at (25,89) {Vdd (metal1)};
+  \fill[green!55!black!60] (3,11) rectangle (47,15); \node[anchor=west] at (57,13) {ndiff, $W_n = 4\lambda$};
+  \fill[brown!70] (3,76) rectangle (47,82);         \node[anchor=west] at (57,79) {pdiff, $W_p = 6\lambda$};
+  \foreach \y in {24,33,42,51,60}{\fill[magenta!45] (0,\y) rectangle (50,\y+5);}
+  \node[anchor=west] at (57,44.5) {5 metal2 tracks};
+  \foreach \x in {0,40}{\fill[red!25] (\x,8) rectangle (\x+2,85);}
+  \foreach \x in {10,20,30}{\fill[red!75] (\x,8) rectangle (\x+2,85);}
+  \draw[gray] (-12,0) -- (-2,0);
+  \node[anchor=east,font=\tiny] at (-13,4.0) {8 (GND)};
+  \draw[gray] (-12,8) -- (-2,8);
+  \node[anchor=east,font=\tiny] at (-13,9.5) {3};
+  \draw[gray] (-12,11) -- (-2,11);
+  \node[anchor=east,font=\tiny] at (-13,13.0) {4 (ndiff)};
+  \draw[gray] (-12,15) -- (-2,15);
+  \node[anchor=east,font=\tiny] at (-13,19.5) {9};
+  \draw[gray] (-12,24) -- (-2,24);
+  \node[anchor=east,font=\tiny] at (-13,26.5) {5};
+  \draw[gray] (-12,29) -- (-2,29);
+  \node[anchor=east,font=\tiny] at (-13,31.0) {4};
+  \draw[gray] (-12,33) -- (-2,33);
+  \node[anchor=east,font=\tiny] at (-13,35.5) {5};
+  \draw[gray] (-12,38) -- (-2,38);
+  \node[anchor=east,font=\tiny] at (-13,40.0) {4};
+  \draw[gray] (-12,42) -- (-2,42);
+  \node[anchor=east,font=\tiny] at (-13,44.5) {5};
+  \draw[gray] (-12,47) -- (-2,47);
+  \node[anchor=east,font=\tiny] at (-13,49.0) {4};
+  \draw[gray] (-12,51) -- (-2,51);
+  \node[anchor=east,font=\tiny] at (-13,53.5) {5};
+  \draw[gray] (-12,56) -- (-2,56);
+  \node[anchor=east,font=\tiny] at (-13,58.0) {4};
+  \draw[gray] (-12,60) -- (-2,60);
+  \node[anchor=east,font=\tiny] at (-13,62.5) {5};
+  \draw[gray] (-12,65) -- (-2,65);
+  \node[anchor=east,font=\tiny] at (-13,70.5) {11};
+  \draw[gray] (-12,76) -- (-2,76);
+  \node[anchor=east,font=\tiny] at (-13,79.0) {6 (pdiff)};
+  \draw[gray] (-12,82) -- (-2,82);
+  \node[anchor=east,font=\tiny] at (-13,83.5) {3};
+  \draw[gray] (-12,85) -- (-2,85);
+  \node[anchor=east,font=\tiny] at (-13,89.0) {8 (Vdd)};
+  \draw[gray] (-12,93) -- (-2,93);
+  \draw[<->] (-12,-3) -- (-12,93);
+  \node[anchor=north,font=\tiny] at (-17,-3) {rows ($\lambda$)};
+  \draw[<->] (10,-9) -- (20,-9) node[midway,below] {$10\lambda$ pitch};
+  \draw[<->] (22,19) -- (30,19) node[midway,above] {$8\lambda$};
+  \draw[<->] (100,0) -- (100,93) node[pos=0.55,right] {$H = 93\lambda$};
+\end{tikzpicture}
+\caption{Cell template.}
+\end{figure}
+
+\subsection*{Row height}
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Term & Set by & $\lambda$\\
+\midrule
+Rails (2) & project rule, $\ge 8\lambda$ each & $2\times8$\\
+Rail to diffusion (2) & metal1 spacing, drain contact to rail & $2\times3$\\
+$W_n$, $W_p$ & sizing (below) & $4+6$\\
+NMOS to tracks & one metal1 crossover: $3+3+3$ & 9\\
+5 tracks & $5\times5$ via $+\;4\times4$ spacing & 41\\
+Tracks to PMOS & two metal1 crossovers (combo TG), smallest DRC-clean & 11\\
+\midrule
+$H$ & & \textbf{93}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{$\beta = W_p/W_n = 1.5$.} Rabaey Sec.~5.4.3: two cascaded inverters have minimum delay at
+$\beta_{opt}\approx\sqrt{R_{eqp}/R_{eqn}} = \sqrt{31/13}\approx1.55$, and the curve is flat from 1.5 to 2.5 (Fig.~5-18).
+$\beta = 1.5$ is the smallest value on the flat part.
+
+\paragraph{$W_n = 4\lambda$, $W_p = 6\lambda$.} $4\lambda$ is the narrowest NMOS that fits a contact. When gates drive
+gates of the same size, absolute width does not change delay, so minimum width saves area. Large loads get custom drivers.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\textwidth]{fig/text_beta_fig518.png}
+\caption{Rabaey Example 5.6 and Figure 5-18.}
+\end{figure}
+
+%======================================================================
+\section{Components}
+
+\begin{center}
+\begin{tabular}{lllcc}
+\toprule
+Cell & Function & Poly columns & Columns & Size ($\lambda$)\\
+\midrule
+\texttt{inv}   & $Y = \overline{A}$ & dummy, $A$, dummy & 3 & $30\times93$\\
+\texttt{inv2}  & $\overline{A}$, $\overline{B}$ & dummy, $A$, $B$, dummy & 4 & $40\times93$\\
+\texttt{nand2} & $Y = \overline{AB}$ & dummy, $A$, $B$, dummy & 4 & $40\times93$\\
+\texttt{tg}    & $Y = A$ when $S=1$ & dummy, $S/\overline{S}$ (cut), dummy, dummy & 4 & $40\times93$\\
+\texttt{tg2}   & $Y = \overline{S}D_0 + S D_1$ & dummy, dummy, $\overline{S}$, $S$, dummy, dummy & 6 & $60\times93$\\
+\texttt{nor4}  & $Y = \overline{A+B+C+D}$ & dummy, $A$, $B$, $C$, $D$, dummy & 6 & $60\times93$\\
+\texttt{and2}  & $Y = AB$ & \texttt{nand2} + \texttt{inv} & 7 & $70\times93$\\
+\texttt{nor8}  & $Y = \overline{A+\dots+H}$ & \texttt{nor4} + \texttt{and2} + \texttt{nor4r} & 19 & $190\times93$\\
+\texttt{muxdrv} & $S = \mathrm{SEL}$, $\overline{S}$ & dummy, SEL, $\overline{S}$, dummy ($8\lambda/12\lambda$) & 4 & $40\times93$\\
+\texttt{mux2x8} & $Y_k = \mathrm{SEL}\,?\,D1_k : D0_k$ & \texttt{muxdrv} + 8 $\times$ \texttt{tg2} & 52 & $520\times93$\\
+\texttt{invx}  & $Y = \overline{A}$, 2 fingers & dummy, $A$, $A$, dummy (tall diffusion) & 4 & $40\times93$\\
+\texttt{dff}   & $Q \leftarrow D$ on CLK$\uparrow$ & 2 rows: master / slave & $17\times2$ & $170\times186$\\
+\texttt{fa}    & Sum $= A\oplus B\oplus C_{in}$, $C_{out}$ & 2 rows: XOR / XOR + carry & $17\times2$ & $170\times186$\\
+\texttt{and2x8} & $Y_k = A_k\cdot\overline{\mathrm{SEL}}$ & \texttt{muxdrv} + 8 $\times$ \texttt{and2} & 60 & $600\times93$\\
+\texttt{clkdrv} & $Y = A$ ($12/6 \to 54/27$) & dummy, $A$, dummy, dummy, $n_1\times3$, dummy & 8 & $80\times93$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,
+  done/.style={draw,thick,rounded corners=2pt,fill=green!12,minimum width=1.5cm,minimum height=0.6cm,font=\ttfamily\small},
+  todo/.style={draw,thick,dashed,rounded corners=2pt,fill=gray!8,minimum width=1.5cm,minimum height=0.6cm,font=\ttfamily\small},
+  e/.style={-latex,thick,gray!70!black}]
+  % leaves
+  \node[done] (tg)    at (0,0)  {tg};
+  \node[done] (inv)   at (2,0)  {inv};
+  \node[done] (tg2)   at (4,0)  {tg2};
+  \node[done] (inv2)  at (6,0)  {inv2};
+  \node[done] (nand2) at (8,0)  {nand2};
+  \node[done] (nor4)  at (11,0) {nor4};
+  % level 1
+  \node[done] (dff)  at (0.6,2) {DFF};
+  \node[done] (mux2) at (3,2)   {8$\times$MUX2};
+  \node[done] (fa)   at (6,2)   {full adder};
+  \node[done] (and2) at (9,2)   {and2};
+  % level 2
+  \node[todo] (bit)  at (4.5,4) {bit slice};
+  \node[done] (nor8) at (11,4)  {nor8};
+  % level 3,4
+  \node[todo] (core) at (7.5,5.6) {core};
+  \node[todo] (chip) at (7.5,7)   {chip};
+  \draw[e] (tg2)--(dff); \draw[e] (inv)--(dff); \draw[e] (inv2)--node[pos=0.55,fill=white,align=center,font=\scriptsize,inner sep=1pt]{\texttt{muxdrv}}(mux2); \draw[e] (tg2)--(mux2);
+  \draw[e] (tg2)--(fa); \draw[e] (inv2)--(fa); \draw[e] (nand2)--(fa);
+  \draw[e] (nand2)--(and2); \draw[e] (inv.south)--++(0,-0.6)-|([xshift=4mm]and2.south);
+  \draw[e] (nor4)--node[right,font=\scriptsize]{+ \texttt{nor4r}}(nor8); \draw[e] (and2)--(nor8);
+  \draw[e] (dff)--(bit); \draw[e] (mux2) to[out=110,in=200] (core); \draw[e] (fa)--(bit); \draw[e] (and2)--(bit);
+  \draw[e] (bit)--node[above left,font=\scriptsize]{$\times8$}(core); \draw[e] (nor8)--(core);
+  \draw[e] (dff.north) to[out=90,in=180] node[above left,font=\scriptsize]{input regs}(core.west);
+  \draw[e] (core)--node[right,font=\scriptsize]{+ pads, clock and output drivers}(chip);
+  \node[done,minimum width=0.5cm] at (0,7.2) {}; \node[anchor=west] at (0.4,7.2) {built and checked};
+  \node[todo,minimum width=0.5cm] at (0,6.5) {}; \node[anchor=west] at (0.4,6.5) {planned};
+\end{tikzpicture}
+\caption{Dependency tree: each cell is built only from the cells below it.}
+\end{figure}
+
+\clearpage
+\subsection{Inverter}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_dff_stick_inv.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_inv.png}\\[2pt]
+\small Layout (\texttt{inv})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_inv.png}
+\caption{Simulation (\texttt{@ inv.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Combo inverter}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_fa_stick_inv2.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_inv2.png}\\[2pt]
+\small Layout (\texttt{inv2})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_inv2.png}
+\caption{Simulation (\texttt{@ inv2.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{NAND2}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_fa_stick_nand2.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_nand2.png}\\[2pt]
+\small Layout (\texttt{nand2})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_nand2.png}
+\caption{Simulation (\texttt{@ nand2.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Transmission gate}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_dff_stick_tg.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_tg.png}\\[2pt]
+\small Layout (\texttt{tg})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_tg.png}
+\caption{Simulation (\texttt{@ tg.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Combo transmission gate}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_fa_stick_tg2.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_tg2.png}\\[2pt]
+\small Layout (\texttt{tg2})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_tg2.png}
+\caption{Simulation (\texttt{@ tg2.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{NOR4}\label{sec:nor4}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_nor8_stick_nor4.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_nor4.png}\\[2pt]
+\small Layout (\texttt{nor4})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{fig/irs_nor4.png}
+\caption{Simulation (\texttt{@ nor4.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{AND2}
+NAND2 and INV abutted; the NAND2 output and the inverter input share track T3.
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_nor8_stick_and2.png}\\[2pt]
+\small Stick diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/mag_and2.png}\\[2pt]
+\small Layout (\texttt{and2})
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_and2.png}
+\caption{Simulation (\texttt{@ and2.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{NOR8}
+Data flows north to south through the bit-slice columns, so the \texttt{and2} sits in the middle between the two
+\texttt{nor4}s: each input drops straight down onto its gate and the result continues down to the output, with no metal3.
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{fig/hd_nor8.png}
+\caption{Hand design.}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/mag_nor8.png}
+\caption{Layout (\texttt{nor8}).}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_nor8.png}
+\caption{Simulation (\texttt{@ nor8.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Mux select driver}
+\paragraph{What the spec requires.} Transmission gates are permitted for muxes; the spec warns that a signal and its inverse
+switching at different times can make TGs fight, and asks for inverters to prevent it. It sets no size or fanout requirement
+for the mux select; sizing calculations are required only for the clock driver (internal fanout $\le 6$) and the output pad
+driver (fanout $\le 8$). The sizing below applies the clock-driver bound by analogy, because SEL comes from the sign bit on the
+longest logic path.
+
+\paragraph{Select driver sizing.} The sign bit arrives as one signal, so the driver makes both polarities in two stages,
+SEL $\to \overline{S} \to S$. Load per line: each \texttt{tg2} puts one NMOS ($4\lambda$) and one PMOS ($6\lambda$) gate on
+each of $S$ and $\overline{S}$, so 8 bits give $80\lambda$ of gate. From the spec (a $12\lambda/6\lambda$ inverter, $18\lambda$
+of gate, is 7\,fF): $\approx 0.39$\,fF per $\lambda$, so $\approx 31.1$\,fF of gate per line; the $\approx 480\lambda$ metal2
+line adds $480\cdot5\cdot0.118 + 2\cdot480\cdot0.376$\,aF $\approx 0.6$\,fF, for $C_L \approx 31.7$\,fF.
+A $4\lambda/6\lambda$ inverter input is $10\lambda \approx 3.9$\,fF; a $2\times$ inverter ($8\lambda/12\lambda$) is 7.8\,fF.
+\paragraph{Deriving the size.} Let $C_1$, $C_2$ be the input capacitances of stage 1 (SEL$\to\overline{S}$) and
+stage 2 ($\overline{S}\to S$), and $c = 7\,\mathrm{fF}/18\lambda = 0.389$\,fF per $\lambda$ of gate width ($W_n + W_p$).
+\begin{align*}
+\text{stage 2: } & \frac{C_L}{C_2} \le 6 \;\Rightarrow\; C_2 \ge \frac{31.7}{6} = 5.28\ \mathrm{fF}\\
+\text{stage 1: } & \frac{C_L + C_2}{C_1} \le 6 \;\Rightarrow\; \text{with } C_1 = C_2 = C:\; C \ge \frac{31.7 + C}{6}
+  \;\Rightarrow\; 5C \ge 31.7 \;\Rightarrow\; C \ge 6.34\ \mathrm{fF}\\
+\text{gate width: } & W_n + W_p \ge \frac{6.34}{0.389} = 16.3\lambda, \quad W_p = 1.5\,W_n \;\Rightarrow\;
+  2.5\,W_n \ge 16.3 \;\Rightarrow\; W_n \ge 6.5\lambda,\ W_p \ge 9.8\lambda
+\end{align*}
+Stage 1 is the binding constraint because it also drives stage 2's input. Rounding up to $W_n = 8\lambda$, $W_p = 12\lambda$
+(twice the template devices) keeps $\beta = 1.5$ exactly and integer $\lambda$; it gives $C = 20\lambda \times 0.389 = 7.8$\,fF and
+fanouts $(31.7+7.8)/7.8 = 5.1$ and $31.7/7.8 = 4.1$, both $\le 6$. The minimum $4\lambda/6\lambda$ inverter ($C = 3.9$\,fF) gives 9.1
+and 8.1, which is why a single \texttt{inv2} is not enough under this bound. The table compares the options:
+
+Stage delay is taken as fanout $+1$ (logical effort, parasitic $\approx 1$), including the stage that drives SEL
+(assumed minimum size, loaded only by the driver input):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Driver & Devices & Width & SEL$\to\overline{S}$ & $\overline{S}\to S$ & Path (rel.) & \\
+\midrule
+1 $\times$ \texttt{inv2} & $4/6$ & $40\lambda$ & $(31.7+3.9)/3.9 = 9.1$ & $31.7/3.9 = 8.1$ & $\approx 21$ & \\
+2 $\times$ \texttt{inv2} (folded) & $2\times(4/6)$ & $80\lambda$ & $(31.7+7.8)/7.8 = 5.1$ & $31.7/7.8 = 4.1$ & $\approx 14$ & \\
+\textbf{\texttt{muxdrv}} & $\mathbf{8/12}$ & $\mathbf{40\lambda}$ & $\mathbf{5.1}$ & $\mathbf{4.1}$ & $\approx \mathbf{14}$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Doubling the device width halves each stage's fanout and cuts the select path by about a third; whether the extra width is
+folded into parallel fingers or drawn as taller devices gives the same electrical result. \texttt{muxdrv} draws it as taller
+devices in the \texttt{inv2} footprint: the driver only needs three tracks (SEL, $S$, $\overline{S}$), so the NMOS diffusion
+grows up to $8\lambda$ and the PMOS diffusion grows down to $12\lambda$ into the unused T4/T5 margin, with rails, tracks and
+the poly grid unchanged. It has the speed of the folded driver at the width of a single \texttt{inv2}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/mag_muxdrv.png}
+\caption{Layout (\texttt{muxdrv}).}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_muxdrv.png}
+\caption{Simulation (\texttt{@ muxdrv.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{8$\times$MUX2}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.28\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_mux_tr.png}\\[2pt]\small Transistor diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.66\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_mux_stick.png}\\[2pt]\small Stick diagram
+\end{minipage}
+\caption{Hand design: 2:1 mux.}\end{figure}
+
+\texttt{tg2} needs both $S$ and $\overline{S}$. All eight muxes share one select, so the row is eight \texttt{tg2} cells on
+common $S$/$\overline{S}$ lines and one custom driver, \texttt{muxdrv}, generates both for all of them.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/mag_mux2x8.png}
+\caption{Layout (\texttt{mux2x8}).}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_mux2x8.png}
+\caption{Simulation (\texttt{@ mux2x8.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{8$\times$AND2}
+Clear forces Max and Acc to 0 through one AND per register bit: 16 ANDs, all on clear\_r\_b. Two \texttt{muxdrv} cells drive
+them, one per set of 8. SEL is clear\_r from the clear register; the first stage's output $\overline{S}$ = clear\_r\_b drives
+the ANDs.
+
+\paragraph{Load per driver.} Each AND input is one NAND2 gate pair ($4\lambda + 6\lambda$), so 8 ANDs give $80\lambda$ of gate,
+$80 \times 0.389 = 31.1$\,fF. The line runs the 8 bits of the AND row, $\approx 1360\lambda$; on metal2 (worst case)
+$1360\cdot5\cdot0.118 + 2\cdot1360\cdot0.376$\,aF $= 1.8$\,fF, so $C_L = 32.9$\,fF.
+\begin{align*}
+\text{stage 1 } (8/12,\ C = 7.8\,\mathrm{fF}): &\quad \frac{C_L + C_{\text{stage 2}}}{C} = \frac{32.9 + 7.8}{7.8} = 5.2 \le 6\\
+\text{clear register output } (4/6,\ 3.9\,\mathrm{fF}): &\quad \frac{2 \times 7.8}{3.9} = 4.0 \le 6
+\end{align*}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Driver & ANDs each & Fanout\\
+\midrule
+1 $\times$ \texttt{muxdrv} & 16 & $(65.8+7.8)/7.8 = 9.4$\\
+\textbf{2 $\times$ \texttt{muxdrv}} & \textbf{8} & $\mathbf{5.2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]\centering
+\IfFileExists{fig/mag_and2x8.png}{\includegraphics[width=0.85\textwidth]{fig/mag_and2x8.png}}{\placeholder{Layout screenshot}}
+\caption{Layout (\texttt{and2x8}).}\end{figure}
+\begin{figure}[H]\centering
+\IfFileExists{fig/irs_and2x8.png}{\includegraphics[width=0.85\textwidth]{fig/irs_and2x8.png}}{\placeholder{Simulation screenshot}}
+\caption{Simulation (\texttt{@ and2x8.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Safest DFF}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_dff_gates.png}\\[2pt]\small Transistor diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}\centering
+\includegraphics[width=\textwidth]{fig/hd_dff_stick.png}\\[2pt]\small Stick diagram
+\end{minipage}
+\caption{Hand design.}\end{figure}
+
+Two rows: master on top, slave below, sharing GND. At minimum size, a falling clock edge latches X when $D$ changes while
+the clock is high (one FF feeding another): during the $\phi$/$\overline{\phi}$ overlap the master's input and feedback TGs
+fight, and the X reaches the slave before it closes. Two inverters are enlarged so the slave closes first; CLK still drives
+only the first, minimum inverter.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Inverter & $W_n/W_p$ ($\lambda$) & Cell\\
+\midrule
+Clock buffer 1 (CLK $\to \overline{\phi}$) & $4/6$ & \texttt{inv}\\
+Clock buffer 2 ($\overline{\phi} \to \phi$) & $32/24$ & \texttt{invx}\\
+Isolation ($J_1 \to J_2$) & $24/36$ & \texttt{invx}\\
+All others & $4/6$ & \texttt{inv}, \texttt{inv2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/mag_dff.png}
+\caption{Layout (\texttt{dff}).}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_dff.png}
+\caption{Simulation (\texttt{@ dff.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Full adder}
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.48\textwidth}\centering
+\includegraphics[width=\textwidth,height=0.26\textheight,keepaspectratio]{fig/hd_fa_gates.png}\\[2pt]\small Gate diagram
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[height=0.42\textheight,keepaspectratio]{fig/hd_fa_stick_notitle.png}\\[2pt]\small Stick diagram
+\end{minipage}
+\caption{Hand design.}\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/mag_fa.png}
+\caption{Layout (\texttt{fa}).}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/irs_fa.png}
+\caption{Simulation (\texttt{@ fa.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\subsection{Clock driver}
+\paragraph{What the spec requires.} A chain of inverters in one place, starting with a $12\lambda/6\lambda$ inverter
+(read as $W_p/W_n$) driven by the clk pad, driving the clock network with no inversion, with internal fanouts $\le 6$.
+Wire capacitance from the course table; a $12\lambda/6\lambda$ inverter has 7\,fF of input, $c = 7/18 = 0.389$\,fF per
+$\lambda$ of gate.
+
+\paragraph{Load.} Each flip-flop's clock input is its first clock buffer ($4/6$, $10\lambda$, 3.9\,fF). Wires are $8\lambda$
+wide; $C = L\cdot8\cdot c_{\text{area}} + 2L\cdot c_{\text{fringe}}$.
+\begin{center}
+\begin{tabular}{lcr}
+\toprule
+Load & Size & $C$ (fF)\\
+\midrule
+26 flip-flops (8 Input, 8 Max, 8 Acc, Clear, Zero) & $26\times10\lambda$ & 101.1\\
+3 metal6 branches, one per register row & $1530\lambda$ each & $3\times11.9 = 35.6$\\
+Metal5 spine & $1000\lambda$ & 4.7\\
+Drops into each flip-flop & & $\approx 1$\\
+\midrule
+$C_L$ & & \textbf{142}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Deriving the size.} $C_1 = 7$\,fF is fixed and the count is even (no inversion). With two stages:
+\begin{align*}
+\text{stage 2: } & \frac{C_L}{C_2} \le 6 \;\Rightarrow\; C_2 \ge 23.7\ \mathrm{fF}\\
+\text{stage 1: } & \frac{C_2}{C_1} \le 6 \;\Rightarrow\; C_2 \le 42\ \mathrm{fF}\\
+\text{equal fanouts: } & C_2 = \sqrt{C_1 C_L} = \sqrt{7 \cdot 142} = 31.5\ \mathrm{fF}\\
+\text{gate width: } & W_n + W_p = \frac{31.5}{0.389} = 81\lambda,\quad W_p = 2W_n \;\Rightarrow\; W_n = 27\lambda,\ W_p = 54\lambda
+\end{align*}
+Fanouts $31.5/7 = 4.5$ and $142/31.5 = 4.5$. Stage delay taken as fanout $+1$:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Stages & Fanout per stage & Path (rel.) & Largest stage ($W_p/W_n$)\\
+\midrule
+1 & 20.3 (and inverts) & -- & --\\
+\textbf{2} & \textbf{4.5} & $\mathbf{11.0}$ & $\mathbf{54/27}$\\
+4 & 2.1 & 12.5 & $115/57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,line width=0.8pt]
+\newcommand{\cinv}[5]{% x, Wp label, Wn label, name, out-label
+  \draw (#1-0.3,2.6)--(#1+0.3,2.6) node[right]{Vdd};
+  \draw (#1,2.6)--(#1,2.3)--(#1-0.25,2.3); \draw (#1-0.25,1.7)--(#1,1.7)--(#1,1.0);
+  \draw[line width=1.6pt] (#1-0.25,1.65)--(#1-0.25,2.35); \draw (#1-0.4,1.7)--(#1-0.4,2.3); \draw (#1-0.48,2) circle(0.08);
+  \draw (#1-0.56,2)--(#1-0.9,2);
+  \draw (#1,1.0)--(#1,0.7)--(#1-0.25,0.7); \draw (#1-0.25,0.1)--(#1,0.1)--(#1,-0.2);
+  \draw[line width=1.6pt] (#1-0.25,0.05)--(#1-0.25,0.75); \draw (#1-0.4,0.1)--(#1-0.4,0.7); \draw (#1-0.4,0.4)--(#1-0.9,0.4);
+  \draw (#1-0.9,2)--(#1-0.9,0.4); \fill (#1-0.9,1.2) circle(0.05); \fill (#1,1.2) circle(0.05);
+  \draw (#1-0.25,-0.2)--(#1+0.25,-0.2); \draw (#1-0.15,-0.28)--(#1+0.15,-0.28); \draw (#1-0.05,-0.36)--(#1+0.05,-0.36);
+  \node[right] at (#1+0.05,2.0) {#2}; \node[right] at (#1+0.05,0.4) {#3}; \node at (#1-0.4,-0.75) {#4};}
+\cinv{2.2}{$W_p = 12\lambda$}{$W_n = 6\lambda$}{Stage 1}{}
+\cinv{6.6}{$W_p = 54\lambda$ ($3\times18$)}{$W_n = 27\lambda$ ($3\times9$)}{Stage 2}{}
+\draw (0,1.2) node[left]{clk pad}--(1.3,1.2); \draw (2.2,1.2)--(5.7,1.2);
+\draw (6.6,1.2)--(9.6,1.2) node[right,align=left]{clock network\\26 flip-flops};
+\end{tikzpicture}
+\caption{Clock driver schematic.}\end{figure}
+
+Stage 2 is three $18/9$ fingers side by side; the special rules allow only vertical poly, so the three gates are tied by
+metal1 on T2 and the middle drain crosses it on metal2.
+\begin{figure}[H]\centering
+\IfFileExists{fig/mag_clkdrv.png}{\includegraphics[width=0.85\textwidth]{fig/mag_clkdrv.png}}{\placeholder{Layout screenshot}}
+\caption{Layout (\texttt{clkdrv}).}\end{figure}
+\begin{figure}[H]\centering
+\IfFileExists{fig/irs_clkdrv.png}{\includegraphics[width=0.85\textwidth]{fig/irs_clkdrv.png}}{\placeholder{Simulation screenshot}}
+\caption{Simulation (\texttt{@ clkdrv.cmd}).}\end{figure}
+
+%======================================================================
+\clearpage
+\section{Floorplan}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/floorplan.png}
+\caption{Core floorplan ($1530\lambda \times 1116\lambda$).}\end{figure}
+
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+Block & Cell & Count & Size ($\lambda$)\\
+\midrule
+Input reg    & \texttt{dff}    & 8  & $170\times186$\\
+Clear reg    & \texttt{dff}    & 1  & $170\times186$\\
+Subtractor   & \texttt{fa}     & 9  & $170\times186$\\
+Adder        & \texttt{fa}     & 8  & $170\times186$\\
+Mux          & \texttt{tg2}    & 8  & $60\times93$\\
+Mux driver   & \texttt{muxdrv} & 1  & $40\times93$\\
+Clear driver & \texttt{muxdrv} & 2  & $40\times93$\\
+AND          & \texttt{and2}   & 16 & $70\times93$\\
+NOR8         & \texttt{nor8}   & 1  & $190\times93$\\
+Max reg      & \texttt{dff}    & 8  & $170\times186$\\
+Acc reg      & \texttt{dff}    & 8  & $170\times186$\\
+Zero reg     & \texttt{dff}    & 1  & $170\times186$\\
+Clock driver & \texttt{clkdrv} & 1  & $80\times93$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

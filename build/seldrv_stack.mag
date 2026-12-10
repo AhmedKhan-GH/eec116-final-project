@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use seldrv a0
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 76 102
+use seldrv a1
+timestamp 0
+transform 1 0 0 0 -1 186
+box -6 84 76 191
+<< end >>

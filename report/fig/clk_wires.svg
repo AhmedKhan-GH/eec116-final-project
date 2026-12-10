@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1176" viewBox="0 0 1660 1176">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="60" y="226" width="1360" height="186" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="412" width="1360" height="186" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="598" width="1360" height="93" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="691" width="1360" height="93" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<rect x="1420" y="226" width="170" height="186" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<rect x="1420" y="598" width="170" height="186" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="230" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="230" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="230" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="400" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="400" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="400" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="570" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="570" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="570" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="740" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="740" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="740" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="910" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="910" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="910" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1080" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1080" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1080" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1250" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1250" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1250" y="970" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1420" y="40" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1420" y="784" width="170" height="186" fill="#ffe2c2" stroke="#999" stroke-width="1.5"/>
+<rect x="1420" y="1063" width="80" height="93" fill="#f0dc78" stroke="black" stroke-width="2"/>
+<rect x="60" y="1013" width="1530" height="8" fill="#c0392b"/>
+<rect x="60" y="827" width="1530" height="8" fill="#c0392b"/>
+<rect x="60" y="83" width="1530" height="8" fill="#c0392b"/>
+<rect x="1565" y="83" width="8" height="1027" fill="#1f6fd1"/>
+<rect x="584.8" y="967.0" width="310.4" height="42.0" fill="white" fill-opacity="0.9"/>
+<text x="740" y="988" font-size="28" font-family="DejaVu Sans" font-weight="bold" fill="#c0392b" text-anchor="middle" dominant-baseline="central">metal6, 1530λ × 8λ</text>
+<rect x="584.8" y="781.0" width="310.4" height="42.0" fill="white" fill-opacity="0.9"/>
+<text x="740" y="802" font-size="28" font-family="DejaVu Sans" font-weight="bold" fill="#c0392b" text-anchor="middle" dominant-baseline="central">metal6, 1530λ × 8λ</text>
+<rect x="584.8" y="37.0" width="310.4" height="42.0" fill="white" fill-opacity="0.9"/>
+<text x="740" y="58" font-size="28" font-family="DejaVu Sans" font-weight="bold" fill="#c0392b" text-anchor="middle" dominant-baseline="central">metal6, 1530λ × 8λ</text>
+<text x="1620" y="596" font-size="28" font-family="DejaVu Sans" font-weight="bold" fill="#1f6fd1" text-anchor="middle" transform="rotate(-90 1620 596)">metal5, 1000λ × 8λ</text>
+<rect x="60" y="40" width="1530" height="1116" fill="none" stroke="black" stroke-width="2"/>
+</svg>

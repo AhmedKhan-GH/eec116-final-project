@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+
+<html>
+<head>
+<title>EEC 116 - Estimated TSMC 0.18 &micro;m Wire Capacitances</title>
+</head>
+
+<body>
+
+<center>
+<h1>EEC 116 - Estimated TSMC 0.18 &micro;m Wire Capacitances</h1>
+</center>
+
+<br>
+
+        These numbers are taken from the publicly-available magic tech
+        file SCN6M_DEEP.09.tech27
+        <p/>
+
+        Values are given with &lambda; = 0.09 &micro;m.
+        <p/>
+
+        Some values do not make intuitive sense.  This is likely because
+        MOSIS either entered the numbers incorrectly or they are making
+        simplifying assumptions (such as top levels of metal will normally
+        have other layers below).  In any case, many of these numbers have
+        been checked by hand and they agree with the magic116/irsim116 results.
+        <p/>
+
+        <h2>Capacitance Table</h2>
+        <p/>
+
+        <ul>
+
+        <table border="3" cellspacing="1" cellpadding="3">
+
+            <tr bgcolor="c9c9c9" align="center" valign="top">
+                <td>Layer</td>
+                <td>Area Cap to Substrate <br/> (aF/&lambda;<sup>2</sup>)</td>
+                <td>Fringe Cap per Edge to Substrate <br/> (aF/&lambda;)</td>
+            </tr>
+
+            <tr>
+                <td align="left">Polysilicon</td>
+                <td align="center">0.825</td>
+                <td align="center">2.08</td>
+            </tr>
+
+            <tr>
+                <td align="left">metal 1</td>
+                <td align="center">0.337</td>
+                <td align="center">1.002</td>
+            </tr>
+
+            <tr>
+                <td align="left">metal 2</td>
+                <td align="center">0.118</td>
+                <td align="center">0.376</td>
+            </tr>
+
+            <tr>
+                <td align="left">metal 3</td>
+                <td align="center">0.071</td>
+                <td align="center">0.231</td>
+            </tr>
+
+            <tr>
+                <td align="left">metal 4</td>
+                <td align="center">0.048</td>
+                <td align="center">0.361</td>
+            </tr>
+
+            <tr>
+                <td align="left">metal 5</td>
+                <td align="center">0.065</td>
+                <td align="center">2.07 (seems high, assume correct)</td>
+            </tr>
+
+            <tr>
+                <td align="left">metal 6</td>
+                <td align="center">0.024</td>
+                <td align="center">3.78 (seems high, assume correct)</td>
+            </tr>
+
+        </table>
+
+        <p/>
+
+        </ul>
+
+
+<!-- ================================================= -->
+<br>
+<hr>
+<a href="http://www.ece.ucdavis.edu/~bbaas/116/">EEC 116</a>
+ | <a href="http://www.ece.ucdavis.edu/~bbaas/">B. Baas</a>
+ | <a href="http://www.ece.ucdavis.edu/">ECE Dept.</a>
+ | <a href="http://www.ucdavis.edu/">UC Davis</a>
+<br>
+
+
+
+<pre>
+2004/05/25  Initial version
+2006/04/11  Updated for Spring 2006
+2018/11/26  Minor edits (BB)
+</pre>
+
+    </body>
+</html>

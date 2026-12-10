@@ -1,0 +1,16 @@
+magic
+tech scmos
+timestamp 0
+use nor8 a0
+timestamp 0
+transform 1 0 0 0 1 0
+box 0 0 190 93
+use nor8 a1
+timestamp 0
+transform 1 0 190 0 1 0
+box 190 0 380 93
+use nor8 a2
+timestamp 0
+transform 1 0 0 0 -1 186
+box 0 93 190 186
+<< end >>

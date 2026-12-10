@@ -1,0 +1,28 @@
+magic
+tech scmos
+timestamp 0
+use inv q00
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 -5 36 102
+use inv q01
+timestamp 0
+transform 1 0 0 0 -1 186
+box -6 84 36 191
+use inv q02
+timestamp 0
+transform 1 0 0 0 1 186
+box -6 181 36 288
+use inv q10
+timestamp 0
+transform 1 0 30 0 1 0
+box 24 -5 66 102
+use inv q11
+timestamp 0
+transform 1 0 30 0 -1 186
+box 24 84 66 191
+use inv q12
+timestamp 0
+transform 1 0 30 0 1 186
+box 24 181 66 288
+<< end >>

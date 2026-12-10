@@ -1,0 +1,12 @@
+magic
+tech scmos
+timestamp 0
+use dff_r1 r1
+timestamp 0
+transform 1 0 0 0 1 93
+box 0 93 170 186
+use dff_r2 r2
+timestamp 0
+transform 1 0 0 0 -1 93
+box 0 0 170 93
+<< end >>
